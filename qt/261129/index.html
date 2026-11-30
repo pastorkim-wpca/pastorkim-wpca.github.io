@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>기다림의 시간 · 묵상노트 | 미주서부장로교회</title>
+<!-- 홈화면 아이콘 — 스마트폰 "홈 화면에 추가" 시 교회 로고가 뜨게 한다 (2026-08-16 목사님 요청).
+     절대경로라 어느 하위 폴더의 페이지에서도 동일하게 동작한다. apple-mobile-web-app-title 은
+     아이콘 아래 표시되는 이름(긴 <title> 이 잘려 나오는 것을 막는다). -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://pastorkim-wpca.github.io/icons/wpca-icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://pastorkim-wpca.github.io/icons/wpca-icon-32.png" />
+<meta name="apple-mobile-web-app-title" content="묵상노트" />
+<!-- 링크 미리보기(OG) — 결단/묵상 공유 시 카톡·문자에 "미주서부장로교회 묵상노트" 카드가
+     예쁘게 붙게 한다 (2026-09-02 목사님 요청). og:title 은 매주 고정, 그 주 제목·본문은
+     og:description 과 og:image 로 바꾼다. -->
+<meta name="description" content="기다림의 시간 · 사도행전 24:24–27 | 미주서부장로교회 주일 묵상노트" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="미주서부장로교회" />
+<meta property="og:title" content="미주서부장로교회 묵상노트" />
+<meta property="og:description" content="기다림의 시간 · 사도행전 24:24–27" />
+<meta property="og:url" content="https://pastorkim-wpca.github.io/qt/261129/" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://pastorkim-wpca.github.io/og/qt-261129.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta property="og:image:alt" content="기다림의 시간 · 사도행전 24:24–27 · 미주서부장로교회" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="미주서부장로교회 묵상노트" />
+<meta name="twitter:description" content="기다림의 시간 · 사도행전 24:24–27" />
+<meta name="twitter:image" content="https://pastorkim-wpca.github.io/og/qt-261129.jpg" />
+<!-- Google Analytics 4 — wpca.org 와 같은 속성(G-LPBREQ97CZ). 묵상노트 조회수를 홈페이지와
+     한 화면에서 보기 위해 2026-08-09 추가. 개인 식별정보 미수집, IP 익명화. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LPBREQ97CZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LPBREQ97CZ', {anonymize_ip:true, page_title:'묵상노트 · 기다림의 시간'});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#0066cc;
+    --primary-focus:#0071e3;
+    --primary-on-dark:#2997ff;
+    --ink:#1d1d1f;
+    --ink-muted-80:#333333;
+    --ink-muted-48:#7a7a7a;
+    --hairline:#e0e0e0;
+    --divider-soft:#f0f0f0;
+    --canvas:#ffffff;
+    --parchment:#f5f5f7;
+    --pearl:#fafafc;
+    --tile-1:#272729;
+    --tile-2:#2a2a2c;
+    --tile-3:#252527;
+    --black:#000000;
+    --body-muted:#cccccc;
+    --on-dark:#ffffff;
+
+    --font-display:"SF Pro Display","Inter",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-text:"SF Pro Text","Inter",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+
+    --r-sm:8px; --r-md:11px; --r-lg:18px; --r-pill:9999px;
+    --shadow-product:rgba(0,0,0,0.22) 3px 5px 30px 0;
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-text);
+    background:var(--black);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overscroll-behavior-y:none;
+    font-feature-settings:"ss03" 1;
+  }
+
+  .deck{
+    height:100svh;
+    overflow-y:scroll;
+    scroll-snap-type:y proximity;
+    scroll-behavior:smooth;
+  }
+  /* 입력칸에 커서가 있는 동안에는 스냅을 완전히 끈다(키보드와 충돌 방지) */
+  .deck.nosnap{scroll-snap-type:none;}
+  .deck::-webkit-scrollbar{display:none;}
+  .deck{scrollbar-width:none;}
+
+  section.page{
+    position:relative;
+    min-height:100svh;
+    scroll-snap-align:start;
+    scroll-snap-stop:normal;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    padding:calc(34px + var(--safe-top)) 22px calc(48px + var(--safe-bottom));
+  }
+  .inner{width:100%;max-width:600px;margin:auto;}
+  /* 화면보다 내용이 긴 페이지는 스냅 대상에서 제외 — 끝까지 읽고 입력할 수 있다 */
+  section.page.tall{scroll-snap-align:none;}
+
+  .light{background:var(--canvas);color:var(--ink);}
+  .parchment{background:var(--parchment);color:var(--ink);}
+  .dark{background:var(--tile-1);color:var(--on-dark);}
+  .dark-2{background:var(--tile-2);color:var(--on-dark);}
+  .void{background:var(--black);color:var(--on-dark);}
+
+  .eyebrow{
+    font-family:var(--font-text);
+    font-size:15px;font-weight:600;letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--primary);
+    margin:0 0 14px;
+  }
+  .dark .eyebrow,.dark-2 .eyebrow,.void .eyebrow{color:var(--primary-on-dark);}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(40px,10.5vw,64px);
+    font-weight:600;line-height:1.07;letter-spacing:-.032em;
+    margin:0 0 20px;
+  }
+  h2{
+    font-family:var(--font-display);
+    font-size:clamp(34px,9vw,50px);
+    font-weight:600;line-height:1.1;letter-spacing:-.02em;
+    margin:0 0 18px;
+  }
+  h3{
+    font-family:var(--font-display);
+    font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+    margin:0 0 10px;
+  }
+  p.lead{
+    font-family:var(--font-display);
+    font-size:clamp(23px,6.4vw,32px);font-weight:400;line-height:1.3;letter-spacing:0;
+    margin:0 0 14px;
+  }
+  p{font-size:19px;font-weight:400;line-height:1.56;letter-spacing:-.01em;margin:0 0 16px;}
+  .muted{color:var(--ink-muted-48);}
+  .dark .muted,.dark-2 .muted,.void .muted{color:var(--body-muted);}
+  .accent{color:var(--primary);}
+  .dark .accent,.dark-2 .accent,.void .accent{color:var(--primary-on-dark);}
+  strong{font-weight:600;}
+
+  .verse{
+    border-radius:var(--r-lg);
+    background:var(--pearl);
+    border:1px solid var(--hairline);
+    padding:20px 20px 18px;
+    margin:18px 0;
+  }
+  .dark .verse,.dark-2 .verse,.void .verse{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.14);
+  }
+  .verse .ref{
+    display:inline-block;
+    font-size:15px;font-weight:600;letter-spacing:.02em;
+    color:var(--primary);
+    margin-bottom:10px;
+  }
+  .dark .verse .ref,.dark-2 .verse .ref,.void .verse .ref{color:var(--primary-on-dark);}
+  .verse .scripture{
+    font-family:var(--font-display);
+    font-size:21px;line-height:1.66;font-weight:400;letter-spacing:-.005em;
+    margin:0;
+    color:var(--ink);
+  }
+  .dark .verse .scripture,.dark-2 .verse .scripture,.void .verse .scripture{color:#f2f2f4;}
+  .verse .scripture .vn{
+    font-size:12px;font-weight:600;color:var(--ink-muted-48);
+    vertical-align:super;margin-right:3px;
+  }
+  .dark .verse .scripture .vn,.void .verse .scripture .vn{color:var(--body-muted);}
+
+  .verse.expandable .scripture{
+    max-height:5.4em;overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);
+            mask-image:linear-gradient(180deg,#000 60%,transparent);
+    transition:max-height .4s ease;
+  }
+  .verse.expandable.open .scripture{
+    max-height:2000px;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .verse .toggle{
+    margin-top:12px;
+    font-size:14px;font-weight:600;color:var(--primary);
+    background:none;border:0;padding:6px 0;cursor:pointer;
+  }
+  .dark .verse .toggle,.void .verse .toggle{color:var(--primary-on-dark);}
+
+  ul.beats{list-style:none;padding:0;margin:18px 0 0;}
+  ul.beats li{
+    position:relative;padding:15px 0 15px 32px;
+    font-size:19px;line-height:1.5;
+    border-top:1px solid var(--divider-soft);
+  }
+  .dark ul.beats li,.dark-2 ul.beats li{border-top-color:rgba(255,255,255,.12);}
+  ul.beats li:first-child{border-top:0;}
+  ul.beats li::before{
+    content:"";position:absolute;left:4px;top:21px;
+    width:8px;height:8px;border-radius:var(--r-pill);background:var(--primary);
+  }
+  .dark ul.beats li::before,.void ul.beats li::before{background:var(--primary-on-dark);}
+
+  .flow{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:22px 0 4px;font-family:var(--font-display);
+  }
+  .flow .node{
+    font-size:16px;font-weight:600;padding:10px 16px;border-radius:var(--r-pill);
+    background:var(--canvas);border:1px solid var(--hairline);color:var(--ink);
+  }
+  .flow .arrow{color:var(--primary);font-weight:700;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--font-text);font-size:19px;font-weight:600;letter-spacing:-.01em;
+    background:var(--primary);color:#fff;border:0;
+    border-radius:var(--r-pill);padding:16px 30px;cursor:pointer;
+    transition:transform .15s ease,background .2s ease;
+    text-decoration:none;min-height:56px;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary);}
+  .dark .btn.ghost,.void .btn.ghost{color:var(--primary-on-dark);border-color:var(--primary-on-dark);}
+  .btn.block{display:flex;width:100%;}
+
+  .scale{display:flex;justify-content:space-between;gap:8px;margin:18px 0 8px;}
+  .scale button{
+    flex:1;aspect-ratio:1;border-radius:var(--r-md);
+    border:1px solid var(--hairline);background:var(--canvas);
+    font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--ink-muted-48);
+    cursor:pointer;transition:transform .12s ease,background .2s,color .2s,border-color .2s;
+  }
+  .scale button:active{transform:scale(.93);}
+  .scale button.sel{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .scale-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted-48);}
+  .dark .scale button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--body-muted);}
+  .dark .scale-legend{color:var(--body-muted);}
+
+  ul.check{list-style:none;padding:0;margin:18px 0 0;}
+  ul.check li{margin:0 0 10px;}
+  ul.check label{
+    display:flex;gap:13px;align-items:flex-start;
+    background:var(--canvas);border:1px solid var(--hairline);
+    border-radius:var(--r-lg);padding:15px 16px;cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  ul.check input{position:absolute;opacity:0;width:0;height:0;}
+  .box{
+    flex:0 0 24px;width:24px;height:24px;border-radius:var(--r-pill);
+    border:2px solid var(--hairline);margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s,border-color .2s;
+  }
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:.2s;}
+  ul.check label .txt{font-size:18px;line-height:1.5;color:var(--ink);}
+  ul.check input:checked + label{border-color:var(--primary);background:#f4f9ff;}
+  ul.check input:checked + label .box{background:var(--primary);border-color:var(--primary);}
+  ul.check input:checked + label .box svg{opacity:1;transform:scale(1);}
+
+  textarea{
+    width:100%;font-family:var(--font-text);font-size:19px;line-height:1.5;color:var(--ink);
+    background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);
+    padding:15px 16px;margin-top:14px;resize:vertical;min-height:104px;
+  }
+  textarea:focus{outline:2px solid var(--primary-focus);border-color:transparent;}
+  .field-label{font-size:16px;font-weight:600;color:var(--ink-muted-80);margin-top:18px;display:block;}
+
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:var(--primary);z-index:50;transition:width .15s ease;
+  }
+  #dots{
+    position:fixed;right:12px;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:11px;z-index:40;
+  }
+  #dots button{
+    width:8px;height:8px;border-radius:var(--r-pill);border:0;padding:0;cursor:pointer;
+    background:rgba(127,127,127,.4);transition:transform .2s,background .2s;
+  }
+  #dots button.active{background:var(--primary);transform:scale(1.5);}
+  @media (max-width:380px){#dots{display:none;}}
+
+  .counter{display:none;}
+
+  #pageind{
+    position:fixed;top:calc(12px + var(--safe-top));right:12px;z-index:46;
+    display:flex;align-items:center;justify-content:center;
+    min-width:34px;height:34px;padding:0 12px;
+    background:rgba(22,22,24,.55);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+            backdrop-filter:saturate(180%) blur(16px);
+    border-radius:var(--r-pill);pointer-events:none;
+  }
+  #navcount{
+    color:#fff;font-family:var(--font-display);font-size:13px;font-weight:600;
+    letter-spacing:.06em;text-align:center;opacity:.95;
+  }
+
+  .hint{
+    position:absolute;left:0;right:0;bottom:calc(30px + var(--safe-bottom));
+    text-align:center;font-size:14px;color:var(--body-muted);
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.7;}50%{transform:translateY(6px);opacity:1;}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .page.in .reveal{opacity:1;transform:none;}
+  .page.in .reveal:nth-child(2){transition-delay:.06s;}
+  .page.in .reveal:nth-child(3){transition-delay:.12s;}
+  .page.in .reveal:nth-child(4){transition-delay:.18s;}
+  .page.in .reveal:nth-child(5){transition-delay:.24s;}
+  .page.in .reveal:nth-child(6){transition-delay:.30s;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  .tag{
+    display:inline-block;font-size:14px;font-weight:600;letter-spacing:.02em;
+    padding:7px 14px;border-radius:var(--r-pill);
+    background:rgba(0,102,204,.1);color:var(--primary);margin-bottom:16px;
+  }
+  .dark .tag,.dark-2 .tag,.void .tag{background:rgba(41,151,255,.16);color:var(--primary-on-dark);}
+
+  .savednote{font-size:13px;color:var(--ink-muted-48);margin-top:10px;min-height:18px;transition:opacity .3s;}
+  .dark-2 .savednote{color:var(--body-muted);}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;font-size:14px;font-weight:600;
+    padding:12px 20px;border-radius:var(--r-pill);opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══ getdesign: claude (2026-08-04 적용) ═══ */
+/* ══ claude — 크림 배경 · 테라코타 · 명조 제목 ══ */
+:root{
+  --primary:#a9583e; --primary-focus:#cc785c; --primary-on-dark:#e0a48c;
+  --ink:#181715; --ink-muted-80:#3a3733; --ink-muted-48:#6b655c;
+  --hairline:#e6dfd8; --divider-soft:#efe9de;
+  --canvas:#faf9f5; --parchment:#f5f0e8; --pearl:#ffffff;
+  --tile-1:#252320; --tile-2:#2b2825; --tile-3:#1f1d1b;
+  --black:#141413; --body-muted:#d4ccc0;
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+  --font-serif:"Nanum Myeongjo",Georgia,"Times New Roman",serif;
+}
+h1,h2{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;}
+h1{font-size:clamp(40px,10vw,62px);line-height:1.06;}
+h2{font-size:clamp(33px,8.5vw,48px);line-height:1.12;}
+h3{font-family:var(--font-serif);font-weight:700;}
+p.lead{font-family:var(--font-serif);font-weight:400;}
+.verse{background:var(--parchment);border:0;border-radius:var(--r-lg);}
+.dark .verse,.dark-2 .verse,.void .verse{background:rgba(255,255,255,.07);border:0;}
+.verse .scripture{font-family:var(--font-serif);}
+.btn{border-radius:var(--r-lg);font-weight:500;}
+.eyebrow{letter-spacing:.11em;}
+ul.check input:checked + label{background:#f5ece7;}
+.verse .scripture b{font-weight:700;color:var(--primary);}
+.dark .verse .scripture b,.dark-2 .verse .scripture b,.void .verse .scripture b{color:var(--primary-on-dark);}
+
+
+/* 이야기 상자·묵상 질문 (2026-11-08) */
+.story{background:var(--pearl);border-left:3px solid var(--primary);border-radius:var(--r-md);padding:16px 18px;margin:18px 0;}
+.story p{margin:.4em 0;}
+.story .story-h{font-family:var(--font-serif);font-weight:700;color:var(--primary);font-size:17px;margin-bottom:6px;}
+.dark .story,.dark-2 .story,.void .story{background:rgba(255,255,255,.07);}
+.dark .story .story-h,.dark-2 .story .story-h{color:var(--primary-on-dark);}
+.ask{border-left:3px solid var(--primary);padding:6px 0 6px 16px;margin:18px 0;font-family:var(--font-serif);font-size:20px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots"></nav>
+<div id="pageind"><span id="navcount">01 / 09</span></div>
+<div class="toast" id="toast"></div>
+
+<main class="deck" id="deck">
+  <!-- 1 · 표지 -->
+  <section class="page void" data-label="표지">
+    <div class="inner">
+      <p class="eyebrow reveal">미주서부장로교회 · 2026년 11월 29일 대림절 첫째 주일</p>
+      <h1 class="reveal">기다림의<br /><span class="accent">시간</span></h1>
+      <p class="lead reveal muted" style="max-width:30ch">성도의 소망은 눈앞의 성취가 아니라<br /><b>기다림 속에 동행하시는 주님</b>입니다</p>
+      <div class="verse expandable reveal" style="margin-top:22px">
+        <span class="ref">사도행전 24:27</span>
+        <p class="scripture"><b>이태가 지난 후</b> 보르기오 베스도가 벨릭스의 소임을 이어받으니 벨릭스가 유대인의 마음을 얻고자 하여 바울을 구류하여 두니라</p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <div class="reveal" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="go(1)">묵상 시작하기 →</button>
+        <a class="btn ghost sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 보기</a>
+        <a class="btn ghost praise-link" href="#" target="_blank" rel="noopener">🎵 찬양하기</a>
+      </div>
+      <p class="reveal muted" style="font-size:14px;margin-top:22px">사도행전 24:24–27 · 2026.11.29 · 김진주 목사</p>
+    </div>
+    <div class="hint">아래로 넘기세요 ↓</div>
+    <div class="counter">01 / 09</div>
+  </section>
+
+  <!-- 2 · 한눈에 -->
+  <section class="page light" data-label="한눈에">
+    <div class="inner">
+      <p class="eyebrow reveal">한 눈에 보기</p>
+      <h2 class="reveal">기다리지 않는 세상에서<br />맞는 대림절</h2>
+      <p class="reveal">쇼츠 영상 30초도 기다리지 않는 세상입니다. 그런 세상에서 우리는 오늘 <strong class="accent">기다림의 절기, 대림절</strong>을 맞았습니다. 바울은 죄 없이 갇혀 기약 없는 2년을 보냈습니다.</p>
+      <div class="flow reveal">
+        <span class="node">기약 없음</span><span class="arrow">→</span>
+        <span class="node">오신 주님</span><span class="arrow">→</span>
+        <span class="node">동행</span><span class="arrow">→</span>
+        <span class="node">소망</span><span class="arrow">→</span>
+        <span class="node">기회</span>
+      </div>
+      <p class="reveal" style="margin-top:6px"><strong>오늘 말씀이 보여 주는 길</strong></p>
+      <ul class="beats reveal">
+        <li>이미 오신 주님을 믿기에 <strong class="accent">다시 오실 주님을 기다립니다</strong></li>
+        <li>기다림은 <strong class="accent">내 삶에 주님의 뜻이 이루어질 때</strong>를 기다리는 것입니다</li>
+        <li>그 시간을 공허함이 아니라 <strong class="accent">동행하시는 주님으로</strong> 채웁니다</li>
+      </ul>
+    </div>
+    <div class="counter">02 / 09</div>
+  </section>
+
+  <!-- 3 · 말씀① 기약 없는 2년 -->
+  <section class="page dark" data-label="기약 없는 2년">
+    <div class="inner">
+      <span class="tag reveal">말씀 ①</span>
+      <h2 class="reveal">우리는 "이태"라 읽지만<br />바울에겐 기약이 없었습니다</h2>
+      <p class="reveal">바울은 이 부르심을 받고 사도의 길에 나섰습니다.</p>
+      <div class="verse expandable reveal">
+        <span class="ref">사도행전 9:15</span>
+        <p class="scripture">주께서 이르시되 가라 이 사람은 내 이름을 이방인과 임금들과 이스라엘 자손들에게 전하기 위하여 <b>택한 나의 그릇이라</b></p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <p class="reveal">그런데 지금은 자유도 없습니다. 고발한 자들도, 그들이 세운 변호사도 죄를 증명하지 못했지만 벨릭스는 다시 가둡니다. 그렇게 <strong>2년</strong>이 지나갔습니다. 우리는 지나고 나서 읽으니 2년인 줄 알지만, <strong>바울에게는 하루하루가 언제 끝날지 모르는 시간</strong>이었습니다.</p>
+
+      <h3 class="reveal" style="margin-top:24px">요즘 나의 기다림은 어디에 가까운가요?</h3>
+      <p class="reveal muted" style="font-size:15px">가까운 쪽을 골라 보세요</p>
+      <div class="scale reveal" data-store="practice" role="group" aria-label="자가진단">
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      </div>
+      <div class="scale-legend reveal"><span>답답하고 지쳐 있다</span><span>주님과 함께 기다린다</span></div>
+      <p class="savednote reveal" id="practice-note"></p>
+    </div>
+    <div class="counter">03 / 09</div>
+  </section>
+
+  <!-- 4 · 말씀② 성도는 기다리는 사람들 -->
+  <section class="page parchment" data-label="기다리는 사람들">
+    <div class="inner">
+      <span class="tag reveal">말씀 ②</span>
+      <h2 class="reveal">성도는<br />기다리는 사람들입니다</h2>
+      <p class="reveal">이미 오신 줄 아는데 왜 또 기다립니까? 이미 오신 예수님을 기억하며 꼭 배워야 할 것이 <strong>기다림</strong>이기 때문입니다. 초대교회 그리스도인들은 기다리는 사람들이었습니다.</p>
+      <div class="verse expandable reveal">
+        <span class="ref">빌립보서 3:20</span>
+        <p class="scripture">그러나 우리의 시민권은 하늘에 있는지라 거기로부터 구원하는 자 곧 <b>주 예수 그리스도를 기다리노니</b></p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <div class="verse expandable reveal">
+        <span class="ref">데살로니가전서 1:10</span>
+        <p class="scripture">또 죽은 자들 가운데서 다시 살리신 그의 아들이 하늘로부터 강림하실 것을 <b>너희가 어떻게 기다리는지를</b> 말하니 이는 장래의 노하심에서 우리를 건지시는 예수시니라</p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <div class="verse expandable reveal">
+        <span class="ref">고린도전서 1:7</span>
+        <p class="scripture">너희가 모든 은사에 부족함이 없이 <b>우리 주 예수 그리스도의 나타나심을 기다림이라</b></p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <p class="reveal">베들레헴에서 나시고, 예루살렘에서 죽으시고 부활하신 예수님을 <strong>확실히 믿었기에</strong>, 말씀하신 그대로 다시 오실 주님을 기다렸습니다.</p>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em">믿음의 삶은 그 주님을 기다리는 것입니다.</p>
+    </div>
+    <div class="counter">04 / 09</div>
+  </section>
+
+  <!-- 5 · 말씀③ 그때는 가려져 있습니다 -->
+  <section class="page light" data-label="가려진 때">
+    <div class="inner">
+      <span class="tag reveal">말씀 ③</span>
+      <h2 class="reveal">함께 계신 주님을<br />왜 또 기다릴까요</h2>
+      <div class="ask reveal">
+        <p>임마누엘, 지금 우리와 함께 계신 주님인데 또 기다린다니 모순 아닌가요?</p>
+      </div>
+      <p class="reveal">모순이 아닙니다. 우리의 기다림은 <strong>내 삶 속에서 주님의 뜻이 이루어질 때</strong>를 기다리는 것입니다. 그리고 그때는 대부분 <strong>가려져 있습니다.</strong></p>
+      <div class="story reveal">
+        <p class="story-h">가려진 때를 살아간 사람들</p>
+        <p><b>아브라함</b> — 이삭이 태어나기 1년 전에야 그때를 알려 주셨습니다.</p>
+        <p><b>요셉</b> — 노예로 팔려 간 뒤 구원의 때는 처음부터 끝까지 가려져 있었습니다.</p>
+        <p><b>다윗</b> — 기름 부음을 받고도 7년 넘게 기약 없는 도망자로 살았습니다.</p>
+      </div>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em">기다림은 때를 알아내는 것이 아니라, 그때를 주님께 맡기는 것입니다.</p>
+    </div>
+    <div class="counter">05 / 09</div>
+  </section>
+
+  <!-- 6 · 말씀④ 소망은 동행하시는 주님 -->
+  <section class="page dark-2" data-label="동행하시는 주님">
+    <div class="inner">
+      <span class="tag reveal">말씀 ④</span>
+      <h2 class="reveal">공허함이 아니라<br />소망으로 채웠습니다</h2>
+      <p class="reveal">사람들은 <strong>싹이 보여야</strong> 내일을 꿈꿉니다. 그러나 믿음의 사람들에겐 그런 것이 전혀 보이지 않았습니다. 그들의 소망은 작은 성취가 아니라, 기약 없는 하루하루에 <strong>동행하셨던 주님</strong>이었습니다.</p>
+      <p class="reveal">확실히 주님이 오신 것처럼, <strong>확실히 주님이 오실 것입니다.</strong> 나를 향하신 선하신 뜻은 <strong>이루어질 것입니다.</strong></p>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em">성도의 소망은 기다림 속에 동행하시는 주님, 바로 그분 자신입니다.</p>
+      <h3 class="reveal" style="margin-top:22px">지금 나의 소망은 어디에 있나요?</h3>
+      <div class="scale reveal" data-store="near" role="group" aria-label="나의 소망">
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      </div>
+      <div class="scale-legend reveal"><span>눈에 보이는 성취</span><span>동행하시는 주님</span></div>
+      <p class="savednote reveal" id="near-note"></p>
+    </div>
+    <div class="counter">06 / 09</div>
+  </section>
+
+  <!-- 7 · 말씀⑤ 참 소망을 놓친 사람들 -->
+  <section class="page parchment" data-label="놓친 소망">
+    <div class="inner">
+      <span class="tag reveal">말씀 ⑤</span>
+      <h2 class="reveal">"틈이 있으면"<br />미룬 사람</h2>
+      <p class="reveal">벨릭스와 드루실라는 예수님 이야기를 모르는 사람들이 아니었습니다. 드루실라의 아버지 헤롯 아그립바 1세는 하나님께 영광을 돌리지 않다가 벌레에게 먹혀 죽었습니다(행 12:23). 그 말씀 앞에 벨릭스는 <strong>두려워했습니다.</strong> 돌아올 기회가 열린 것입니다.</p>
+      <div class="verse expandable reveal">
+        <span class="ref">사도행전 24:25</span>
+        <p class="scripture">바울이 의와 절제와 장차 오는 심판을 강론하니 벨릭스가 두려워하여 대답하되 <b>지금은 가라 내가 틈이 있으면 너를 부르리라</b> 하고</p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <div class="verse expandable reveal">
+        <span class="ref">사도행전 24:26</span>
+        <p class="scripture">동시에 또 <b>바울에게서 돈을 받을까 바라는 고로</b> 더 자주 불러 같이 이야기하더라</p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <div class="story reveal">
+        <p class="story-h">거짓 소망이 참 소망을 밀어낼 때</p>
+        <p>돈과 사람의 인기, 당장 가려운 곳을 긁어 줄 것들이 소망이 되면 <b>예수님이 귀해 보이지 않습니다.</b> 내 아픈 곳을 만져 주지 못하시는 것처럼 느껴집니다.</p>
+        <p>그러나 바울의 기다림의 시간은, 벨릭스 같은 사람에게 <b>하나님이 주신 기회의 시간</b>이었습니다.</p>
+      </div>
+      <p class="reveal muted" style="font-size:16px">묵상 — 내가 "틈이 있으면" 하고 미뤄 둔 주님의 음성은 무엇인가요?</p>
+    </div>
+    <div class="counter">07 / 09</div>
+  </section>
+
+  <!-- 8 · 실천 -->
+  <section class="page light" data-label="삶으로">
+    <div class="inner">
+      <p class="eyebrow reveal">이번 주 · 삶으로</p>
+      <h2 class="reveal">서서 기다리는 이들도<br />주님을 섬깁니다</h2>
+      <div class="story reveal">
+        <p class="story-h">존 밀턴의 소네트 19</p>
+        <p>『실낙원』의 시인 밀턴은 40대 중반에 시력을 잃었습니다. "주신 달란트를 쓸모없이 묻어 두게 하시는가" 원망하던 그에게 <b>인내가 대답</b>합니다.</p>
+        <p>"그의 가벼운 멍에를 가장 잘 견디는 자가 그분을 잘 섬기는 것이다. … <b>가만히 서서 기다리기만 하는 이들 역시 주를 섬기는 것이니라.</b>"</p>
+      </div>
+      <p class="reveal muted" style="font-size:15px">체크한 내용은 이 기기에 저장됩니다. 한 주 동안 다시 열어 보세요.</p>
+      <ul class="check reveal" id="checklist">
+        <li><input type="checkbox" id="c1" /><label for="c1"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">아침마다 <b>"오소서 임마누엘, 우리는 주님을 기다립니다"</b> 고백하며 하루 시작하기</span></label></li>
+        <li><input type="checkbox" id="c2" /><label for="c2"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">내가 기다리고 있는 일 하나를 적고, <b>그때를 주님께 맡기는</b> 기도 드리기</span></label></li>
+        <li><input type="checkbox" id="c3" /><label for="c3"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">하루를 마치며 <b>오늘 동행하신 주님의 흔적</b> 한 가지를 찾아 감사하기</span></label></li>
+        <li><input type="checkbox" id="c4" /><label for="c4"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><b>"틈이 있으면"</b> 하고 미뤄 둔 순종 하나를 이번 주에 실천하기</span></label></li>
+        <li><input type="checkbox" id="c5" /><label for="c5"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">기다림에 지친 한 사람에게 <b>"주님이 곁에 계십니다"</b> 안부와 기도 전하기</span></label></li>
+      </ul>
+      <label class="field-label reveal" for="reflect">묵상 — 지금 내가 기약 없이 기다리고 있는 것은 무엇인가요? 그 시간에 동행하시는 주님께 드리고 싶은 말을 적어 보세요.</label>
+      <textarea id="reflect" class="reveal" data-store="reflect" placeholder="여기에 적어 보세요…"></textarea>
+      <p class="savednote reveal" id="reflect-note"></p>
+    </div>
+    <div class="counter">08 / 09</div>
+  </section>
+
+  <!-- 9 · 결단 -->
+  <section class="page void" data-label="결단">
+    <div class="inner">
+      <p class="eyebrow reveal">나의 결단</p>
+      <h2 class="reveal">주님이<br />나의 소망입니다</h2>
+      <p class="reveal">이해할 수 없는 답답함이 있어도, 앞날이 막막해 보여도 좌절하거나 원망하거나 넘어지지 마십시오. 길고 긴 기다림의 여정에 주님이 동행하십니다.</p>
+      <div class="verse expandable reveal">
+        <span class="ref">빌립보서 3:20</span>
+        <p class="scripture">그러나 우리의 시민권은 하늘에 있는지라 거기로부터 구원하는 자 곧 <b>주 예수 그리스도를 기다리노니</b></p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <ul class="beats reveal">
+        <li>그때는 <strong>주님께 맡기고</strong></li>
+        <li>기다림의 시간을 <strong class="accent">소망으로 채우며</strong></li>
+        <li>동행하시는 <strong>주님과 함께 걷겠습니다.</strong></li>
+      </ul>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.01em;margin-top:22px">“성취와 결과가 아니라<br />주님이 나의 소망입니다.”</p>
+      <label class="field-label reveal" for="prayer" style="color:var(--body-muted)">한 줄 기도 / 결단</label>
+      <textarea id="prayer" class="reveal" data-store="prayer" placeholder="주님, 오늘 저는…"></textarea>
+      <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" id="shareBtn">결단 나누기 / 공유</button>
+        <a class="btn ghost sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 다시 보기</a>
+        <a class="btn ghost photos-link" href="#" target="_blank" rel="noopener">📸 모임사진보기</a>
+        <button class="btn ghost" onclick="go(0)">처음으로</button>
+      </div>
+      <p class="reveal muted" style="font-size:12px;margin-top:24px">미주서부장로교회 · 기다림의 시간 (행 24:24–27) · 2026.11.29 김진주 목사 · 성경: 개역개정</p>
+    </div>
+    <div class="counter">09 / 09</div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var deck=document.getElementById("deck");
+  var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var dotsWrap=document.getElementById("dots");
+  var bar=document.getElementById("progress");
+  var KEY="sermon_261129_v1";
+
+  /* ── 설교 영상 링크 (URL 한 곳만 채우면 됩니다. 빈 값이면 버튼 자동 숨김) ── */
+  var SERMON_URL="https://youtu.be/LWWt3eUqGmI";
+  document.querySelectorAll(".sermon-link").forEach(function(a){
+    if(SERMON_URL){a.href=SERMON_URL;} else {a.style.display="none";}
+  });
+
+  /* ── 소그룹 함께 찬양 반주 링크 (빈 값이면 버튼 자동 숨김) ── */
+  var PRAISE_URL="";
+  document.querySelectorAll(".praise-link").forEach(function(a){
+    if(PRAISE_URL){a.href=PRAISE_URL;} else {a.style.display="none";}
+  });
+
+  /* ── 그 주 모임사진 앨범 (없는 주는 빈 문자열로 두면 버튼이 자동 숨김) ── */
+  var PHOTOS_URL="";
+  document.querySelectorAll(".photos-link").forEach(function(a){
+    if(PHOTOS_URL){a.href=PHOTOS_URL;} else {a.style.display="none";}
+  });
+
+  var navcount=document.getElementById("navcount");
+  function curIdx(){
+    var st=deck.scrollTop+8, best=0;
+    for(var i=0;i<pages.length;i++){
+      if((pages[i].offsetTop-deck.offsetTop)<=st) best=i;
+    }
+    return best;
+  }
+  function pad(n){return (n<10?"0":"")+n;}
+
+  pages.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.setAttribute("aria-label",(p.dataset.label||("페이지 "+(i+1))));
+    b.addEventListener("click",function(){go(i);});
+    dotsWrap.appendChild(b);
+  });
+  var dots=Array.prototype.slice.call(dotsWrap.children);
+
+  window.go=function(i){
+    if(pages[i]) pages[i].scrollIntoView({behavior:"smooth"});
+  };
+
+  function onScroll(){
+    var st=deck.scrollTop, h=deck.clientHeight;
+    var max=deck.scrollHeight-h;
+    bar.style.width=(max>0?(st/max*100):0)+"%";
+    var idx=curIdx();
+    dots.forEach(function(d,i){d.classList.toggle("active",i===idx);});
+    navcount.textContent=pad(idx+1)+" / "+pad(pages.length);
+  }
+  deck.addEventListener("scroll",onScroll,{passive:true});
+
+  /* ── 화면보다 내용이 긴 페이지는 스냅을 풀어, 아래까지 읽고 답을 적을 수 있게 한다 ── */
+  function markTallPages(){
+    var vh=deck.clientHeight;
+    pages.forEach(function(pg){ pg.classList.toggle("tall", pg.scrollHeight > vh+4); });
+  }
+  markTallPages();
+  window.addEventListener("resize",markTallPages);
+  window.addEventListener("orientationchange",markTallPages);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(markTallPages);
+  document.addEventListener("change",markTallPages);
+  document.querySelectorAll(".verse .toggle").forEach(function(b){
+    b.addEventListener("click",function(){setTimeout(markTallPages,260);});
+  });
+
+  /* ── 입력 중에는 스냅을 완전히 끈다 ── */
+  document.addEventListener("focusin",function(e){
+    if(e.target.closest("textarea,input,.scale")) deck.classList.add("nosnap");
+  });
+  document.addEventListener("focusout",function(){
+    setTimeout(function(){
+      if(!document.querySelector("textarea:focus,input:focus")) deck.classList.remove("nosnap");
+    },150);
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add("in");
+    });
+  },{root:deck,threshold:.35});
+  pages.forEach(function(p){io.observe(p);});
+  pages[0].classList.add("in");
+  onScroll();
+
+  /* ★ 항상 표지(1페이지)부터 열리게 한다 — 페이지 넘김이 #deck 스크롤 컨테이너 안에서
+     일어나므로, 브라우저가 지난 방문 위치를 되살려 중간 페이지가 먼저 보이는 일을 막는다.
+     사용자가 먼저 손대면 되돌리지 않는다. */
+  if("scrollRestoration" in history){ try{ history.scrollRestoration="manual"; }catch(e){} }
+  var userMoved=false;
+  ["touchstart","wheel","keydown","pointerdown"].forEach(function(ev){
+    window.addEventListener(ev,function(){userMoved=true;},{passive:true,once:true});
+  });
+  function toTop(){ if(userMoved) return; deck.scrollTop=0; onScroll(); }
+  toTop();
+  window.addEventListener("load",function(){ toTop(); setTimeout(toTop,60); setTimeout(toTop,300); });
+  window.addEventListener("pageshow",function(e){ if(e.persisted) toTop(); });
+
+  document.querySelectorAll(".verse .toggle").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".verse");
+      var open=card.classList.toggle("open");
+      btn.textContent=open?"본문 접기 ▴":"본문 펼치기 ▾";
+    });
+  });
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  var state=load();
+
+  var toast=document.getElementById("toast"),tt;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add("show");
+    clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show");},1600);
+  }
+
+  document.querySelectorAll(".scale").forEach(function(sc){
+    var key=sc.dataset.store;
+    var note=document.getElementById(key+"-note");
+    var LABELS={
+      practice:{1:"솔직한 답 고맙습니다. 기약 없는 기다림에 지친 그 마음을 주님이 지금 만지십니다. 오늘 그 마음을 그대로 주님께 말씀드려 보세요.",2:"답답한 시간이 길어지고 있군요. 바울도 죄 없이 2년을 갇혀 지냈습니다. 그 시간에도 주님은 곁에 서 계셨습니다.",3:"지침과 소망 사이에 계시네요. 오늘 하루 동행하신 주님의 흔적 하나를 찾아 감사해 보세요.",4:"주님과 함께 기다리고 계시네요. 그때는 주님께 맡기고, 오늘을 소망으로 채워 가세요.",5:"\"오소서 임마누엘, 우리는 주님을 기다립니다\" — 그 고백이 기다림에 지친 이웃에게도 전해지기를 축복합니다."},
+      near:{1:"솔직한 답 고맙습니다. 싹이 보여야 꿈꿀 수 있는 것이 우리 마음이지요. 오늘은 결과 대신 동행하시는 주님을 한 번 바라보세요.",2:"눈에 보이는 결과가 아직 크게 느껴지시지요. 빌립보서 3:20을 소리 내어 읽으며 우리의 시민권이 어디에 있는지 기억해 보세요.",3:"성취와 주님 사이를 오가고 계시네요. \"성취와 결과가 아니라 주님이 나의 소망입니다\" 한 문장을 오늘 기도에 담아 보세요.",4:"주님을 소망하고 계시네요. 그 소망을 \"틈이 있으면\"으로 미루지 말고 오늘의 순종으로 이어 가세요.",5:"동행하시는 주님이 나의 소망이시군요. 그 평안을 기다림에 지친 곁의 한 사람과 나누어 보세요."}
+    };
+    var labels=LABELS[key]||{};
+    function paint(v){
+      sc.querySelectorAll("button").forEach(function(b){b.classList.toggle("sel",b.dataset.v===String(v));});
+      if(note) note.textContent=v?labels[v]:"";
+    }
+    if(state[key]) paint(state[key]);
+    sc.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        state[key]=b.dataset.v;save(state);paint(b.dataset.v);
+      });
+    });
+  });
+
+  document.querySelectorAll("#checklist input").forEach(function(box){
+    if(state["chk_"+box.id]) box.checked=true;
+    box.addEventListener("change",function(){
+      state["chk_"+box.id]=box.checked;save(state);
+      if(box.checked) showToast("저장됐어요 ✓");
+    });
+  });
+
+  document.querySelectorAll("textarea[data-store]").forEach(function(ta){
+    var key=ta.dataset.store;
+    var note=document.getElementById(key+"-note");
+    if(state[key]) ta.value=state[key];
+    var t;
+    ta.addEventListener("input",function(){
+      state[key]=ta.value;
+      clearTimeout(t);
+      t=setTimeout(function(){save(state);if(note){note.textContent="저장됨 · "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});note.style.opacity=1;}},500);
+    });
+  });
+
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var prayer=(state.prayer||"").trim();
+    var SHARE_TITLE="기다림의 시간";
+    /* 링크는 ASCII 별칭(wpca.org/qt)을 쓴다 — 한글 주소는 카톡에서 링크로 안 잡히는 경우가 있다.
+       도착지는 wpca.org/묵상노트 와 동일. */
+    var SHARE_LINK="https://pastorkim-wpca.github.io/qt/261129/";
+    var text=SHARE_TITLE+" (행 24:24–27)\n\n"
+      +"\"그러나 우리의 시민권은 하늘에 있는지라 거기로부터 구원하는 자 곧 주 예수 그리스도를 기다리노니\" (빌 3:20)\n\n"
+      +(prayer?("나의 결단: "+prayer+"\n\n"):"")
+      +"성취와 결과가 아니라, 기다림 속에 동행하시는 주님이 나의 소망입니다.\n\n"
+      +"📖 미주서부장로교회 묵상노트";
+    /* 메시지 끝에 라벨 한 줄을 두고, 링크는 url 로 함께 보낸다 — 카톡·문자에서 그 아래
+       "미주서부장로교회 묵상노트" 미리보기 카드로 예쁘게 붙는다(위 OG 태그). */
+    if(navigator.share){
+      navigator.share({title:"미주서부장로교회 묵상노트",text:text,url:SHARE_LINK}).catch(function(){});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(text+"\n"+SHARE_LINK).then(function(){showToast("복사됐어요. 붙여넣어 나누세요 ✓");});
+    }else{
+      showToast("길게 눌러 복사해 주세요");
+    }
+  });
+
+  document.addEventListener("keydown",function(e){
+    var idx=curIdx();
+    if(e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault();go(Math.min(idx+1,pages.length-1));}
+    if(e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();go(Math.max(idx-1,0));}
+  });
+})();
+</script>
+</body>
+</html>
