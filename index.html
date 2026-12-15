@@ -401,7 +401,7 @@ ul.check input:checked + label{background:#f5ece7;}
       </div>
       <div class="reveal" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn" onclick="go(1)">묵상 시작하기 →</button>
-        <a class="btn ghost sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 보기</a>
+        <a class="btn sermon-link" href="#" target="_blank" rel="noopener">📺 주일설교 영상 보기</a>
         <a class="btn ghost praise-link" href="#" target="_blank" rel="noopener">🎵 찬양하기</a>
       </div>
       <p class="reveal muted" style="font-size:14px;margin-top:22px">사도행전 27:13–26 · 2026.12.13 · 김진주 목사</p>
@@ -620,7 +620,7 @@ ul.check input:checked + label{background:#f5ece7;}
   var KEY="sermon_261213_v1";
 
   /* ── 설교 영상 링크 (URL 한 곳만 채우면 됩니다. 빈 값이면 버튼 자동 숨김) ── */
-  var SERMON_URL="";
+  var SERMON_URL="https://youtu.be/yrI0UmrKyns";
   document.querySelectorAll(".sermon-link").forEach(function(a){
     if(SERMON_URL){a.href=SERMON_URL;} else {a.style.display="none";}
   });
