@@ -63,7 +63,7 @@ nav.tab .in{display:grid;grid-template-columns:repeat(5,1fr)}
 nav.tab button{padding:.95rem 0;font-weight:700;font-size:min(1rem,19px);color:var(--mute)}nav.tab .sel{color:var(--navy);box-shadow:inset 0 .2rem 0 var(--gold)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.seg button{padding:.7rem;border-radius:.6rem;background:#eef1f6;font-weight:700}.seg .sel{background:var(--navy);color:#fff}
 .card img.vc{display:block;width:100%;border-radius:.7rem;border:1px solid var(--line)}
-.pal{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0 0}.pal button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid #c5ccd8}.pal .sel{outline:3px solid var(--gold);outline-offset:2px}
+.pal{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0 0}.pal button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid #c5ccd8}.fts{margin-top:.9rem}.fts button{font-weight:700}.pal .sel{outline:3px solid var(--gold);outline-offset:2px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.duo .big{margin-top:.6rem;padding:.85rem .3rem;font-size:1rem}
 .alb{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.alb img{display:block;width:100%;border-radius:.6rem;border:1px solid var(--line)}.alb button{padding:0;text-align:center;font-size:.85rem;font-weight:700}
 .steps{margin:.3rem 0 0;padding-left:1.4rem}.steps li{margin:.35rem 0}
@@ -200,9 +200,17 @@ function parse(t){ // 공동체성경읽기에서 복사한 글: "마태복음 2
 function keep(m){if(!chs(cur).includes(m.ab+m.c))return toast(`${nice(cur)} 본문(${label(cur)}) 안에서 골라 주세요`);
  if(m.z-m.a>2)return toast('한 번에 세 절까지 새길 수 있습니다');if(!m.t)return toast('구절을 적어 주세요');
  const old=S.marks.find(q=>q.d===cur&&q.ab===m.ab&&q.c===m.c&&q.a===m.a&&q.z===m.z);if(old){shut();mv=old.id;tab='mark';draw();scrollTo(0,0);return}
- shut();m.id=Date.now();m.d=cur;m.p=S.marks.length?S.marks[0].p:0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
+ shut();m.id=Date.now();m.d=cur;m.p=S.marks.length?S.marks[0].p:0;m.f=S.marks.length?ff(S.marks[0]):0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
+/* 카드 글씨체(공개 글씨체, fonts/OFL.txt). 고른 것만 내려받고, 받은 뒤 카드를 다시 그린다. 굵은 파일에는 장절·이름 글자만 있다 */
+const FT=[['serif','본명조'],['gowun','고운바탕'],['sans','본고딕']],FS={};
+const ff=m=>FT[m.f]?m.f:0;
+function fload(i,all){const n=FT[i][0],k=all?n:n+'b';if(FS[k])return FS[k];const one=(q,w)=>{const a=new FontFace('wpca-'+n,`url(fonts/${n}-${q}.woff2)`,{weight:w});document.fonts.add(a);return a.load().catch(e=>{document.fonts.delete(a);throw e})};
+ const b=FS[n+'b']||(FS[n+'b']=one('b','700').catch(()=>{FS[n+'b']=null}));if(!all)return b;
+ return FS[n]=Promise.all([one('r','400'),b]).then(()=>{FS[n].ok=true;return true},()=>{FS[n]=null;return false})}
+const fok=m=>!!(FS[FT[ff(m)][0]]||0).ok;
+function fneed(L){const N=[...new Set(L.filter(m=>!fok(m)).map(ff))];if(N.length)Promise.all(N.map(i=>fload(i,1))).then(a=>{if(a.includes(true)&&tab==='mark'&&mv!=='new')draw();if(a.includes(false)){const m=cur$();if(m&&!blob)card(m,1080).toBlob(b=>{if(mv===m.id&&!blob)blob=b},'image/png')}if(a.includes(false))toast('글씨체를 받지 못했습니다. 인터넷 연결을 확인해 주세요')})}
 function card(m,w){const c=document.createElement('canvas'),k=w/1080,x=c.getContext('2d');c.width=w;c.height=Math.round(w*1.25);x.scale(k,k);
- const[bg,fg,gd]=PAL[m.p]||PAL[0],F=(n,wt='')=>`${wt} ${n}px AppleMyungjo,"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif`;
+ const[bg,fg,gd]=PAL[m.p]||PAL[0],F=(n,wt='')=>`${wt} ${n}px "wpca-${FT[ff(m)][0]}",AppleMyungjo,"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif`;
  x.fillStyle=bg;x.fillRect(0,0,1080,1350);x.textAlign='center';x.fillStyle=gd;x.font=F(38);x.fillText('마음새김',540,170);x.fillRect(515,205,50,3);
  const wrap=W=>{const L=[];let l='';for(const q of m.t.split(' ')){const n=l?l+' '+q:q;if(l&&x.measureText(n).width>W){L.push(l);l=q}else l=n}L.push(l);return L};
  let fs=82,L;for(;fs>30;fs-=2){x.font=F(fs);L=wrap(840);if(L.length*fs*1.62<=720&&L.every(l=>x.measureText(l).width<=860))break}
@@ -218,10 +226,10 @@ function vMark(){const m=cur$();blob=null;
 <div class="grid" style="margin-top:.8rem;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr))">${C.map(k=>{const[q,w]=split(k);return`<button class="big line" style="margin:0;padding:.6rem .2rem;font-size:.95rem;height:auto" data-read="${k}">${C.every(j=>split(j)[0]===q)?'':BK[q].name+' '}${w}${unit(q)}</button>`}).join('')}</div></div>
 <div class="card"><h2>직접 써서 새기기</h2><div class="sub">장과 절을 고르고, 성경책을 보며 한 자씩 옮겨 적습니다.</div><div class="dial"><label>장<select data-dial="k">${C.map(k=>{const[q,w]=split(k);return`<option value="${k}" ${k===dial.k?'selected':''}>${BK[q].name} ${w}</option>`}).join('')}</select></label><label>절<select data-dial="a">${op(1,n,dial.a)}</select></label><label>까지<select data-dial="z">${op(dial.a,Math.min(n,dial.a+2),dial.z)}</select></label></div><textarea id="vt" rows="4" aria-label="구절" placeholder="여기에 구절을 적으세요"></textarea><button class="big line" data-act="write">카드 만들기</button></div>
 <button class="link" data-act="album">이전 새김 보기</button>`}
- if(m){const c=card(m,1080);c.toBlob(b=>{if(mv===m.id)blob=b},'image/png');
-  return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="색 ${i+1}"></button>`).join('')}</div>
+ if(m){fneed([m]);FT.forEach((_,i)=>fload(i));const c=card(m,1080);if(fok(m))c.toBlob(b=>{if(mv===m.id)blob=b},'image/png');
+  return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="색 ${i+1}"></button>`).join('')}</div><div class="seg fts" role="group" aria-label="카드 글씨체">${FT.map(([n,t],i)=>`<button data-ft="${i}" class="${ff(m)===i?'sel':''}" aria-pressed="${ff(m)===i}" style="font-family:wpca-${n},sans-serif">${t}</button>`).join('')}</div>
 <button class="big" id="say" data-act="say">새기기 · 열 번 듣기</button><div class="duo"><button class="big line" data-act="img">사진 저장·공유</button><button class="big line" data-act="txt">글로 공유</button></div><button class="big line" data-act="album">이전 새김 보기</button><button class="link" data-act="del">이 새김 지우기</button></div>`}
- mv='album';return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 「오늘」 화면의 본문 아래에서 「마음새김」을 눌러 시작하세요.</div>'}</div>`}
+ mv='album';fneed(S.marks);return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 「오늘」 화면의 본문 아래에서 「마음새김」을 눌러 시작하세요.</div>'}</div>`}
 function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='새기기 · 열 번 듣기'}}
 function phone(m){if(!('speechSynthesis'in window))return toast('이 전화기에서는 음성을 쓸 수 없습니다');
  const V=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)),v=V.find(v=>/premium|enhanced|고품질|향상|프리미엄/i.test(v.name))||V.find(v=>/yuna|유나|google/i.test(v.name))||V[0];
@@ -266,7 +274,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.dial;if(!k)retur
 function vSet(){return`<div class="card"><h2>글자 크기</h2><div class="seg">${[[18,'보통'],[21,'크게'],[24,'아주 크게']].map(([n,t])=>`<button data-fs="${n}" class="${S.fs===n?'sel':''}">${t}</button>`).join('')}</div></div>
 <div class="card"><h2>홈 화면에 추가</h2><div>아이폰은 사파리의 공유 버튼, 안드로이드는 크롬의 ⋮ 메뉴에서 「홈 화면에 추가」를 누르세요. 아이폰은 홈 화면에 추가한 뒤 그 아이콘으로 열어 체크를 시작하셔야 기록이 이어집니다.</div></div>
 <div class="card"><h2>기록 옮기기</h2><div>체크한 기록과 마음새김은 이 전화기에만 저장됩니다. 전화기를 바꾸실 때 기록을 복사해 새 전화기의 아래 칸에 붙여 넣으세요.</div><button class="big line" data-act="copy">내 기록 복사</button><textarea id="imp" rows="3" aria-label="복사한 기록" placeholder="복사한 기록을 여기에 붙여 넣으세요"></textarea><button class="big line" data-act="imp">붙여 넣은 기록 합치기</button></div>
-<div class="card"><h2>본문과 음성</h2><div>「새기기」의 음성은 Typecast로 만든 AI 성우 음성입니다(made with Typecast). 만든 음성은 이 전화기에만 저장됩니다.</div><div style="margin-top:.7rem">「읽기·듣기」의 개역개정 본문과 드라마바이블은 공동체성경읽기(PRS, prs.app)에서 제공합니다. 아래쪽 ▶ 버튼을 누르면 드라마바이블로 들을 수 있습니다. 아래쪽 「배속」을 누르면 공동체성경읽기 유튜브 영상으로 1배·1.5배·2배로 듣고, 그날 본문이 끝날 때까지 이어집니다. 인터넷이 필요합니다.</div></div>`}
+<div class="card"><h2>본문과 음성</h2><div>「새기기」의 음성은 Typecast로 만든 AI 성우 음성입니다(made with Typecast). 만든 음성은 이 전화기에만 저장됩니다.</div><div style="margin-top:.7rem">카드 글씨체 본명조·고운바탕·본고딕은 공개 글씨체입니다(<a href="fonts/OFL.txt">SIL Open Font License</a>).</div><div style="margin-top:.7rem">「읽기·듣기」의 개역개정 본문과 드라마바이블은 공동체성경읽기(PRS, prs.app)에서 제공합니다. 아래쪽 ▶ 버튼을 누르면 드라마바이블로 들을 수 있습니다. 아래쪽 「배속」을 누르면 공동체성경읽기 유튜브 영상으로 1배·1.5배·2배로 듣고, 그날 본문이 끝날 때까지 이어집니다. 인터넷이 필요합니다.</div></div>`}
 function draw(){document.documentElement.style.setProperty('--fs',S.fs+'px');const n=count(),pc=n/TOTAL*100;
  $('#pb').style.width=pc+'%';$('#p1').textContent=`${n.toLocaleString()} / ${TOTAL.toLocaleString()}장`;$('#p2').textContent=(n===TOTAL?100:Math.floor(pc*10)/10)+'%';
  $('#app').innerHTML={today:vToday,cal:vCal,books:vBooks,mark:vMark,set:vSet}[tab]();
@@ -284,9 +292,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.fs){S.fs=+d.fs;save();draw()}
  else if(d.mark){mv=+d.mark;draw();scrollTo(0,0)}
  else if(d.pal){cur$().p=+d.pal;save();draw()}
+ else if(d.ft){cur$().f=+d.ft;save();draw()}
  else if(d.act==='copy'){const t='WPCA2027:'+Object.keys(S.read).join(',')+(S.marks.length?'|'+encodeURIComponent(JSON.stringify(S.marks)):'');try{await navigator.clipboard.writeText(t);toast('기록을 복사했습니다')}catch(x){$('#imp').value=t;$('#imp').select();toast('아래 칸의 글을 길게 눌러 복사하세요')}}
  else if(d.act==='imp'){const t=$('#imp').value.trim();if(!t.startsWith('WPCA2027:'))return toast('복사한 기록이 아닙니다');
-  const[rd,mk]=t.slice(9).split('|');if(mk)try{for(const q of JSON.parse(decodeURIComponent(mk)))if(q&&Object.hasOwn(BK,q.ab)&&[q.id,q.c,q.a,q.z,q.p].every(Number.isInteger)&&typeof q.t==='string'&&/^[\d-]+$/.test(q.d)&&!S.marks.some(o=>o.id===q.id))S.marks.push({id:q.id,ab:q.ab,c:q.c,a:q.a,z:q.z,p:q.p,t:q.t,d:q.d});S.marks.sort((a,b)=>b.id-a.id)}catch(e){toast('새김 기록은 읽지 못했습니다')}
+  const[rd,mk]=t.slice(9).split('|');if(mk)try{for(const q of JSON.parse(decodeURIComponent(mk)))if(q&&Object.hasOwn(BK,q.ab)&&[q.id,q.c,q.a,q.z,q.p].every(Number.isInteger)&&typeof q.t==='string'&&/^[\d-]+$/.test(q.d)&&!S.marks.some(o=>o.id===q.id))S.marks.push({id:q.id,ab:q.ab,c:q.c,a:q.a,z:q.z,p:q.p,f:FT[q.f]?q.f:0,t:q.t,d:q.d});S.marks.sort((a,b)=>b.id-a.id)}catch(e){toast('새김 기록은 읽지 못했습니다')}
   const k=rd.split(',').map(x=>x.trim()).filter(x=>{const m=x.match(/^(\D+)([1-9]\d*)$/);return m&&Object.hasOwn(BK,m[1])&&+m[2]<=BK[m[1]].n});mark(k,true);toast(`읽은 장 ${k.length}장${mk?', 마음새김':''} 기록을 합쳤습니다`)}
  else if(d.act)act(d.act)
 });
