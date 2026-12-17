@@ -175,20 +175,42 @@ function vMark(){const m=cur$();blob=null;
   return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="색 ${i+1}"></button>`).join('')}</div>
 <button class="big" id="say" data-act="say">새기기 · 열 번 듣기</button><div class="duo"><button class="big line" data-act="img">사진 저장·공유</button><button class="big line" data-act="txt">글로 공유</button></div><button class="big line" data-act="album">이전 새김 보기</button><button class="link" data-act="del">이 새김 지우기</button></div>`}
  mv='album';return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 「오늘」 화면의 본문 아래에서 「마음새김」을 눌러 시작하세요.</div>'}</div>`}
-function hush(){if(say){say=null;speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='새기기 · 열 번 듣기'}}
-function speak(m){if(!('speechSynthesis'in window))return toast('이 전화기에서는 음성을 쓸 수 없습니다');
+function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='새기기 · 열 번 듣기'}}
+function phone(m){if(!('speechSynthesis'in window))return toast('이 전화기에서는 음성을 쓸 수 없습니다');
  const V=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)),v=V.find(v=>/premium|enhanced|고품질|향상|프리미엄/i.test(v.name))||V.find(v=>/yuna|유나|google/i.test(v.name))||V[0];
  const Q=[refSay(m)+' 말씀',...Array(10).fill(m.t),refSay(m)+' 말씀. 아멘.'],me=say={};let i=0;speechSynthesis.cancel();
  const next=()=>{if(say!==me)return;if(i>=Q.length)return hush();const u=new SpeechSynthesisUtterance(Q[i]);u.lang='ko-KR';if(v)u.voice=v;u.rate=.88;me.u=u;const b=$('#say');if(b)b.textContent=i>=1&&i<=10?`${i} / 10번째 · 멈추기`:'멈추기';
   u.onend=()=>{i++;setTimeout(next,700)};u.onerror=()=>{if(say===me){hush();toast('음성을 재생하지 못했습니다')}};speechSynthesis.speak(u)};next()}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
+/* 성우 음성(Typecast 유라): 교회 홈페이지 중계 → 전화기에만 보관 → 한 줄로 이어 재생(화면이 꺼져도 계속) */
+const API='https://wpca.org/wp-json/wpca-voice/v1/speak',AU=new Audio(),SR=24000;
+async function part(m,p){const k=`https://voice.local/${m.id}/${p}`;let C=null;try{C=await caches.open('voice2027');const h=await C.match(k);if(h)return h.arrayBuffer()}catch(e){}
+ const f=new URLSearchParams({part:p});if(p==='verse')f.set('text',m.t);else{f.set('book',BK[m.ab].name);f.set('c',m.c);f.set('a',m.a);f.set('z',m.z)}
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),35000);let r;try{r=await fetch(API,{method:'POST',body:f,signal:ac.signal})}finally{clearTimeout(t)}
+ if(!r.ok)throw Error(r.status);const b=atob((await r.json()).mp3),u=Uint8Array.from(b,c=>c.charCodeAt(0));
+ if(C)try{await C.put(k,new Response(u,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return u.buffer}
+function wav(L){const n=L.reduce((s,x)=>s+x.length,0),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ let o=44;for(const x of L)for(let i=0;i<x.length;i++,o+=2)v.setInt16(o,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([v],{type:'audio/wav'})}
+const SIL=URL.createObjectURL(wav([new Float32Array(2400)]));
+async function speak(m){const me=say={},lab=t=>{const b=$('#say');if(b&&say===me)b.textContent=t};
+ AU.onended=AU.ontimeupdate=AU.onerror=null;AU.src=SIL;AU.play().catch(()=>{}); /* 누르는 순간 재생 허락을 받아 둔다 */
+ if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+ lab('성우 음성 준비 중 · 멈추기');
+ try{const[o,v]=await Promise.all([part(m,'open'),part(m,'verse')]),c=await part(m,'close');if(say!==me)return;
+  const X=window.OfflineAudioContext||window.webkitOfflineAudioContext,cx=new X(1,1,SR),de=b=>new Promise((y,n)=>{const p=cx.decodeAudioData(b,y,n);if(p&&p.catch)p.catch(n)}),
+  [O,V,Z]=(await Promise.all([o,v,c].map(b=>de(b.slice(0))))).map(b=>b.getChannelData(0)),gap=new Float32Array(SR*.8),L=[O,gap];for(let i=0;i<10;i++)L.push(V,gap);L.push(Z);
+  if(say!==me)return;if(me.url=AU.dataset.u)URL.revokeObjectURL(me.url);const url=AU.dataset.u=URL.createObjectURL(wav(L)),s0=(O.length+gap.length)/SR,st=(V.length+gap.length)/SR;
+  AU.ontimeupdate=()=>{const i=Math.floor((AU.currentTime-s0)/st)+1;lab(AU.currentTime>=s0&&i<=10?`${i} / 10번째 · 멈추기`:'멈추기')};AU.onended=()=>{if(say===me)hush()};
+  AU.src=url;await AU.play()}
+ catch(e){if(say!==me)return;AU.pause();toast('지금은 전화기 음성으로 읽어 드립니다');phone(m)}}
 async function act(a){const m=cur$();
  if(a==='new'){mv='new';tab='mark';draw();scrollTo(0,0)}
  else if(a==='album'){mv='album';draw();scrollTo(0,0)}
  else if(a==='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('아래 적는 칸을 길게 눌러 붙여 넣으세요')}const o=parse(t);o?keep(o):toast('복사한 구절이 없습니다. 본문에서 절을 누르고 복사해 주세요')}
  else if(a==='write'){const t=$('#vt').value.trim(),o=parse(t);if(o)return keep(o);const[ab,c]=split(dial.k);keep({ab,c,a:dial.a,z:dial.z,t:t.replace(/\s+/g,' ')})}
  else if(a==='say')say?hush():speak(m);
- else if(a==='del'){if(confirm('이 새김을 지울까요?')){S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
+ else if(a==='del'){if(confirm('이 새김을 지울까요?')){if(window.caches)caches.open('voice2027').then(C=>['open','verse','close'].forEach(p=>C.delete(`https://voice.local/${m.id}/${p}`))).catch(()=>{});S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
  else if(a==='img'){if(!blob)return toast('잠시 후 다시 눌러 주세요');const f=new File([blob],`마음새김_${m.d}.png`,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('공유하지 못했습니다')}}
   else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);toast('이미지를 내려받았습니다')}}
@@ -197,7 +219,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.dial;if(!k)retur
 function vSet(){return`<div class="card"><h2>글자 크기</h2><div class="seg">${[[18,'보통'],[21,'크게'],[24,'아주 크게']].map(([n,t])=>`<button data-fs="${n}" class="${S.fs===n?'sel':''}">${t}</button>`).join('')}</div></div>
 <div class="card"><h2>홈 화면에 추가</h2><div>아이폰은 사파리의 공유 버튼, 안드로이드는 크롬의 ⋮ 메뉴에서 「홈 화면에 추가」를 누르세요. 아이폰은 홈 화면에 추가한 뒤 그 아이콘으로 열어 체크를 시작하셔야 기록이 이어집니다.</div></div>
 <div class="card"><h2>기록 옮기기</h2><div>체크한 기록과 마음새김은 이 전화기에만 저장됩니다. 전화기를 바꾸실 때 기록을 복사해 새 전화기의 아래 칸에 붙여 넣으세요.</div><button class="big line" data-act="copy">내 기록 복사</button><textarea id="imp" rows="3" aria-label="복사한 기록" placeholder="복사한 기록을 여기에 붙여 넣으세요"></textarea><button class="big line" data-act="imp">붙여 넣은 기록 합치기</button></div>
-<div class="card"><h2>본문 안내</h2><div>「읽기·듣기」를 누르면 공동체성경읽기(PRS) 홈페이지에서 개역개정 본문이 열립니다. 아래쪽 ▶ 버튼을 누르면 드라마바이블로 들을 수 있습니다. 인터넷이 필요합니다.</div></div>`}
+<div class="card"><h2>본문과 음성</h2><div>「새기기」의 음성은 Typecast로 만든 AI 성우 음성입니다(made with Typecast). 만든 음성은 이 전화기에만 저장됩니다.</div><div style="margin-top:.7rem">「읽기·듣기」를 누르면 공동체성경읽기(PRS) 홈페이지에서 개역개정 본문이 열립니다. 아래쪽 ▶ 버튼을 누르면 드라마바이블로 들을 수 있습니다. 인터넷이 필요합니다.</div></div>`}
 function draw(){document.documentElement.style.setProperty('--fs',S.fs+'px');const n=count(),pc=n/TOTAL*100;
  $('#pb').style.width=pc+'%';$('#p1').textContent=`${n.toLocaleString()} / ${TOTAL.toLocaleString()}장`;$('#p2').textContent=(n===TOTAL?100:Math.floor(pc*10)/10)+'%';
  $('#app').innerHTML={today:vToday,cal:vCal,books:vBooks,mark:vMark,set:vSet}[tab]();
