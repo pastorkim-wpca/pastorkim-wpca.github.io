@@ -84,7 +84,10 @@ textarea{width:100%;font:inherit;font-size:.9rem;border:1px solid #9aa5b8;border
 .st b{font-size:1.12rem}.st small{display:block;color:var(--mute);font-size:.85rem;line-height:1.45}
 .pt{position:fixed;z-index:1;background:var(--gold);color:#fff;font-weight:700;font-size:min(1rem,20px);padding:.5rem .9rem;border-radius:2rem;display:flex;align-items:center;gap:.4rem;animation:pt 1.1s ease-in-out infinite alternate}
 .pt i{font-style:normal;font-size:1.5em;line-height:1}.pt.bl{left:1rem;bottom:.8rem}.pt.bc{left:0;right:0;width:max-content;margin:0 auto;bottom:.8rem}#ih:focus{outline:0}#ins .card p:first-child{margin-top:0}#ins .st:first-child{padding-top:0}#ins .st:last-child{padding-bottom:0}.fd{position:fixed;left:0;right:0;bottom:0;height:5.5rem;background:linear-gradient(#fffdf800,var(--bg) 45%);pointer-events:none}.pt.br{right:.8rem;bottom:.8rem}.pt.tr{right:.8rem;top:calc(env(safe-area-inset-top) + .8rem)}
-@keyframes pt{to{transform:translateY(-.5rem)}}@media(prefers-reduced-motion:reduce){.pt{animation:none}}
+#pv{text-align:center;margin:.4rem 0 1rem}#pv svg{display:block;width:min(14.5rem,68vw);height:auto;margin:0 auto}#pv .cap{font-weight:700;font-size:1.2rem;line-height:1.4;min-height:2.8em;margin:0 0 .5rem;display:grid;place-items:center}#pv .ct{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.7rem}#pv .ct button{min-height:48px;padding:.4rem .8rem;font-size:min(1rem,20px);border-radius:.8rem;background:#eef1f6;border:1px solid #c5ccd8;color:var(--navy);font-weight:700}#pv .ct button:disabled{opacity:.35}
+#ins button.st{width:100%;text-align:left;background:none;color:inherit;border-radius:0}#ins button.st.on .ic{background:var(--navy);color:#fff}
+.rg{transform-box:fill-box;transform-origin:center;animation:rg 1s ease-in-out infinite alternate}.hn{animation:hn 1s ease-in-out infinite alternate}@keyframes rg{to{transform:scale(1.06)}}@keyframes hn{to{transform:translateY(var(--d))}}
+@keyframes pt{to{transform:translateY(-.5rem)}}@media(prefers-reduced-motion:reduce){.pt,.rg,.hn{animation:none}}
 #toast{z-index:30;position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.7rem 1.2rem;border-radius:2rem;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -112,25 +115,69 @@ const IT={h:'홈 화면에 설치하기',p:'한 번만 해 두시면 전화기 �
  an:[['kebab','오른쪽 위 점 세 개를 누릅니다',''],['plus','「홈 화면에 추가」나 「설치」를 누릅니다','「설치 및 바로가기 만들기」로 나오기도 합니다'],['check','「설치」를 누릅니다','']],ss:[['menu','오른쪽 아래 줄 세 개를 누릅니다',''],['plus','「현재 페이지 추가」를 누릅니다',''],['check','「홈 화면」을 고르고 「추가」를 누릅니다','']],
  end:'끝나면 이 화면을 닫고, 홈 화면에 생긴 아이콘으로 여세요. 읽은 장 체크는 그때부터 시작하시면 됩니다.',ena:'끝나면 홈 화면에 생긴 아이콘으로 여세요. 이미 설치하셨으면 그 아이콘을 누르시면 됩니다.',
  mv:'여기서 이미 체크하신 기록은 새 아이콘으로 저절로 넘어가지 않습니다. 먼저 「설정」의 「내 기록 복사」로 옮겨 주세요.',mvb:'기록 옮기러 가기',done:'설치되었습니다',dp:'이 화면을 닫고, 홈 화면에 생긴 아이콘으로 여세요.',x:'닫기',
- card:'아이콘으로 바로 여세요',cp2:'홈 화면에 설치해 두시면 매일 찾기 쉽습니다.',how:'설치 방법 보기',pc:'전화기에서 이 주소를 여시면 설치 방법이 나옵니다.',is:'이미 홈 화면 아이콘으로 열고 계십니다.'};
+ card:'아이콘으로 바로 여세요',cp2:'홈 화면에 설치해 두시면 매일 찾기 쉽습니다.',how:'설치 방법 보기',pc:'전화기에서 이 주소를 여시면 설치 방법이 나옵니다.',is:'이미 홈 화면 아이콘으로 열고 계십니다.',
+ hm:['home','홈 화면에 생긴 아이콘을 누릅니다',''],gos:[['plus','아래의 「설치하기」를 누릅니다',''],['check','창이 뜨면 「설치」를 누릅니다','']],stop:'멈춤',play:'다시 재생',prev:'이전',next:'다음',note:'전화기에 따라 화면 모양이 조금 다를 수 있습니다.',toi:'아이폰 안내 보기',toa:'안드로이드 안내 보기',tos:'삼성 인터넷 안내 보기',
+ s:{app:'성경 1독',ttl:'2027 성경 1독',sh:'공유',bm:'책갈피에 추가',cp:'복사하기',rl:'읽기 목록에 추가',ah:'홈 화면에 추가',fd:'페이지에서 찾기',web:'웹 앱으로 열기',ad:'추가',cn:'취소',nt:'새 탭',hs:'방문 기록',dl:'다운로드',aq:'앱을 설치할까요?',ins:'설치',ap:'현재 페이지 추가',sm:'홈 화면',o:['전화','사진','카메라','지도','날씨','시계','메모']}};
 const UA=navigator.userAgent,IPD=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),IOS=IPD||/iPhone|iPod/.test(UA),AND=/Android/.test(UA),APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
  KKO=/KAKAOTALK/i.test(UA),INA=KKO||/FBAN|FBAV|Instagram|\bLine\/|NAVER|; wv\)/.test(UA),HERE=location.origin+location.pathname,IKEY=KEY+'-ins';
 let bip=null,inst=false;
 const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,DOT=a=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="currentColor" stroke="none"/>`).join('');
 const IC={share:SV('<path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2M12 15V2.5M8.5 6 12 2.5 15.5 6"/>'),menu:SV('<path d="M4 7h16M4 12h16M4 17h16"/>'),dots:SV(DOT([[5,12],[12,12],[19,12]])),kebab:SV(DOT([[12,5],[12,12],[12,19]])),plus:SV('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>'),check:SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),ext:SV('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')};
+IC.home=SV('<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>');
+/* 전화기 그림: 200×400 칸에 그리고, tp()가 누를 자리를 짚는다 */
+const Z=(()=>{const s=IT.s,R=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,T=(x,y,z,t,e='')=>`<text x="${x}" y="${y}" font-size="${z}" ${e}>${t}</text>`,M='text-anchor="middle"',B='font-weight="700"',
+ ic=(k,x,y,z,c='#1f2a48')=>`<g style="color:${c}">${IC[k].replace('<svg ',`<svg x="${x}" y="${y}" width="${z}" height="${z}" style="width:${z}px;height:${z}px;margin:0;display:inline" `)}</g>`,
+ im=(x,y,z)=>R(x,y,z,z,z*.22,'#fff','stroke="#d8d2c4"')+`<image href="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" x="${x+2}" y="${y+2}" width="${z-4}" height="${z-4}"/>`,
+ tp=(x,y,w,h)=>{const u=y>260,c=x+w/2;return`<rect class="rg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h/2,13)}" fill="#e2571e22" stroke="#e2571e" stroke-width="3.5"/><text class="hn" style="--d:${u?5:-5}px" x="${Math.min(Math.max(c,26),174)}" y="${u?y-9:y+h+33}" font-size="30" ${M}>${u?'👇':'👆'}</text>`},
+ pg=R(6,6,188,338,21,'#fffdf8')+im(20,68,34)+T(62,90,14,s.ttl,B)+R(20,110,160,64,9,'#fff','stroke="#e6dfcf"')+R(30,122,70,8,4,'#1f2a48')+R(30,138,132,6,3,'#d9d4c7')+R(30,151,110,6,3,'#d9d4c7')+R(20,184,160,64,9,'#fff','stroke="#e6dfcf"')+R(30,196,90,8,4,'#1f2a48')+R(30,212,132,6,3,'#d9d4c7')+R(30,225,96,6,3,'#d9d4c7'),
+ st=T(26,25,10,'9:41',B)+R(158,17,17,8,2.5,'#1f2a48'),dim=R(6,6,188,338,21,'#0006'),
+ url=(x,y,w)=>R(x,y,w,28,14,'#e9ebf0')+T(x+w/2,y+18,10,'github.io',M+' fill="#555"'),
+ ab=pg+R(6,30,188,32,0,'#f1f3f7')+url(14,33,134),
+ row=(y,t,k,hi)=>T(30,y+20,12.5,t,hi?B:'')+(k?ic(k,162,y+8,15):''),
+ menu=(x,y,w,L,h)=>R(x,y,w,L.length*31+8,12,'#fff','stroke="#cfd4de"')+L.map((t,i)=>T(x+14,y+24+i*31,12.5,t,i===h?B:'')).join('')+tp(x+4,y+5+h*31,w-8,29);
+ return{i27:()=>pg+R(6,296,188,48,0,'#f1f3f7')+ic('menu',17,305,22)+url(50,302,134)+tp(12,300,33,32),
+ i26:()=>pg+R(6,296,188,48,0,'#f1f3f7')+url(16,302,134)+ic('dots',160,305,22)+tp(155,300,33,32),
+ i18:()=>pg+R(6,266,188,78,0,'#f1f3f7')+R(16,271,168,28,14,'#e9ebf0')+T(28,328,20,'‹','fill="#8a93a5"')+T(60,328,20,'›','fill="#8a93a5"')+ic('share',88,309,24)+R(128,313,14,16,3,'none','stroke="#8a93a5" stroke-width="2"')+R(162,313,16,16,3,'none','stroke="#8a93a5" stroke-width="2"')+tp(82,304,36,34),
+ itr:()=>ab+ic('share',160,35,22)+tp(154,31,34,31),
+ m27:()=>pg+dim+menu(14,190,132,[s.sh,s.bm,s.nt],0),m26:()=>pg+dim+menu(54,190,132,[s.sh,s.bm,s.nt],0),
+ sheet:()=>pg+dim+R(6,104,188,240,18,'#f2f2f7')+im(20,114,28)+T(56,133,12.5,s.ttl,B)+R(16,150,168,172,12,'#fff')+[s.cp,s.rl,s.bm,s.ah,s.fd].map((t,i)=>row(153+i*33,t,['','','','plus',''][i],i===3)+(i?R(30,152+i*33,154,.8,0,'#dde'):'')).join('')+tp(18,253,164,31),
+ add:()=>pg+dim+R(6,60,188,284,18,'#f2f2f7')+T(18,87,14,'✕','fill="#3467c4"')+T(92,86,11,s.ah,M+' '+B)+T(182,86,13,s.ad,'text-anchor="end" fill="#3467c4" '+B)+R(16,146,168,50,12,'#fff')+im(24,154,34)+T(68,176,13,s.app,B)+R(16,206,168,38,12,'#fff')+T(28,229,12,s.web)+R(144,215,32,20,10,'#34c759')+`<circle cx="166" cy="225" r="8" fill="#fff"/>`+tp(150,69,39,27),
+ an:()=>ab+ic('kebab',160,36,22)+tp(155,31,32,32),
+ am:()=>ab+menu(38,66,150,[s.nt,s.hs,s.dl,s.ah,s.fd],3),
+ ad:()=>pg+dim+R(18,140,164,128,18,'#fff')+T(32,166,13.5,s.aq,B)+im(32,180,32)+T(74,201,13,s.app)+T(96,250,12.5,s.cn,M+' fill="#3467c4"')+T(153,250,13.5,s.ins,M+' fill="#3467c4" '+B)+tp(124,232,56,28),
+ ss:()=>pg+R(6,302,188,42,0,'#f1f3f7')+T(28,330,20,'‹','fill="#8a93a5"')+T(66,330,20,'›','fill="#8a93a5"')+ic('home',94,313,20,'#8a93a5')+ic('menu',162,311,22)+tp(156,306,34,32),
+ sm:()=>pg+dim+menu(40,176,146,[s.dl,s.ap,s.hs,s.fd],1),
+ sd:()=>pg+dim+R(18,150,164,120,18,'#fff')+T(32,176,13.5,s.ap,B)+R(28,188,144,32,9,'#eef1f6')+ic('home',36,195,18)+T(62,209,13,s.sm,B)+T(94,252,12.5,s.cn,M+' fill="#3467c4"')+T(152,252,13.5,s.ad,M+' fill="#3467c4" '+B)+tp(124,234,54,28),
+ bt:()=>pg+R(20,266,160,42,12,'#1f2a48')+T(100,292,15,IT.go,M+' fill="#fff" '+B)+tp(16,262,168,50),
+ hm:()=>R(6,6,188,338,21,'#b9cde6')+s.o.map((t,i)=>{const x=20+i%3*57,y=52+(i/3|0)*76;return R(x,y,44,44,11,['#58c26b','#f3b63f','#8b94a5','#6fb5e8','#4b86d6','#39404f','#f2d35c'][i])+T(x+22,y+58,10.5,t,M)}).join('')+im(77,204,44)+T(99,262,10.5,s.app,M+' '+B)+tp(63,199,72,70).replace('#e2571e22','none'),
+ svg:k=>`<svg viewBox="0 0 200 350" aria-hidden="true" font-family="inherit" fill="#1f2a48">${R(0,0,200,350,27,'#1b1f2a')}<clipPath id="zc"><rect x="6" y="6" width="188" height="338" rx="21"/></clipPath><g clip-path="url(#zc)">${Z[k]()}</g>${st}</svg>`}})();
+let PS=[],pn=0,pT=0,GV='';
+function pShow(n,auto){const v=$('#pv');if(!v||!PS.length)return;pn=(n+PS.length)%PS.length;if(!auto){clearInterval(pT);pT=0}const[k,q]=PS[pn];
+ if(!v.firstChild)v.innerHTML=`<div class="cap"></div><div class="g"></div><div class="ct"><button data-ins="pp">‹ ${IT.prev}</button><button data-ins="pa"></button><button data-ins="pn">${IT.next} ›</button></div>`;
+ v.querySelector('.g').innerHTML=Z.svg(k);v.querySelector('.cap').textContent=`${pn+1}. ${q}`;v.querySelector('[data-ins=pa]').textContent=pT?IT.stop:IT.play;v.querySelector('[data-ins=pp]').disabled=!pn;v.querySelector('[data-ins=pn]').disabled=pn===PS.length-1;
+ document.querySelectorAll('#ins button.st').forEach((b,i)=>{b.classList.toggle('on',i===pn);b.setAttribute('aria-pressed',i===pn)})}
+function pPlay(n){clearInterval(pT);pT=setInterval(()=>{if(!document.hidden)pShow(pn+1,1)},3800);pShow(n,1)}
+const pst=(L,K)=>{L=[...L,IT.hm];PS=L.map((l,i)=>[[...K,'hm'][i],l[1]]);return`<div id="pv"></div>`+`<div class="card">${L.map(([i,t,u],n)=>`<button class="st" data-ins="p${n}"><span class="ic">${IC[i]}</span><span><b>${n+1}. ${t}</b>${u?`<small>${u}</small>`:''}</span></button>`).join('')}</div><p class="sub">${IT.note}</p>`};
 const stp=L=>L.map(([i,t,u],n)=>`<div class="st"><span class="ic">${IC[i]}</span><div><b>${n+1}. ${t}</b>${u?`<small>${u}</small>`:''}</div></div>`).join('');
-function vIns(fb){const I=$('#ins');let h='',pt='';
- if(inst)h=`<div class="card"><h2>${IT.done}</h2><p>${IT.dp}</p></div>`;
- else if(INA)h=`<p>${KKO?IT.ka:IT.oth}</p><button class="big" data-ins="out">${IT.out}</button>${fb?`<div class="card" style="margin-top:1.2rem"><h2>${IT.no}</h2>${stp(IT.fb)}<p>${IT.fc}</p><button class="big line" data-ins="cp">${IT.cp}</button><p style="word-break:break-all;user-select:all;-webkit-user-select:all">${HERE}</p></div>`:`<button class="link" data-ins="fb">${IT.no}</button>`}`;
- else if(bip)h=`<p>${IT.gop}</p><button class="big" data-ins="go">${IT.go}</button>`;
- else if(AND){const ss=/SamsungBrowser/.test(UA);h=`<div class="card">${stp(ss?IT.ss:IT.an)}</div><p>${IT.ena}</p>`;pt=ss?'br':'tr'}
- else{const v=+(UA.match(/Version\/(\d+)/)||[])[1]||0,cr=/CriOS/.test(UA),L=IPD||cr?[IT.sht]:v>=27?[IT.menu,IT.shr]:v===26?[IT.dots,IT.shr]:[IT.shb];pt=IPD||cr?'tr':v>=27?'bl':v===26?'br':'bc';
-  h=(count()||S.marks.length?`<div class="card"><p>${IT.mv}</p><button class="big line" data-ins="set">${IT.mvb}</button></div>`:'')+`<div class="card">${stp([...L,IT.add,cr?IT.okc:IT.ok])}</div><p>${IT.end}</p>`}
- I.className=pt==='tr'?'up':'';I.innerHTML=`<div class="in"><div class="hd"><img src="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" alt=""><h2 id="ih" tabindex="-1">${IT.h}</h2></div>${inst||INA?'':`<p>${IT.p}</p>`}${h}<button class="link" style="color:var(--mute)" data-ins="x">${inst?IT.x:IT.later}</button></div>${pt&&pt!=='tr'?'<div class="fd"></div>':''}${pt?`<div class="pt ${pt}" aria-hidden="true">${IT.here}<i>${pt==='tr'?'↑':'↓'}</i></div>`:''}`;
+function vIns(fb){const I=$('#ins');let h='',pt='';clearInterval(pT);pT=0;PS=[];
+ const me=IOS?'i':AND?(/SamsungBrowser/.test(UA)?'s':'a'):'',g=GV||me,own=g===me&&!INA;
+ if(inst&&!GV)h=`<div class="card"><h2>${IT.done}</h2><p>${IT.dp}</p></div>`;
+ else if(INA&&!GV)h=`<p>${KKO?IT.ka:IT.oth}</p><button class="big" data-ins="out">${IT.out}</button>${fb?`<div class="card" style="margin-top:1.2rem"><h2>${IT.no}</h2>${stp(IT.fb)}<p>${IT.fc}</p><button class="big line" data-ins="cp">${IT.cp}</button><p style="word-break:break-all;user-select:all;-webkit-user-select:all">${HERE}</p></div>`:`<button class="link" data-ins="fb">${IT.no}</button>`}`;
+ else if(bip&&own)h=`<button class="big" data-ins="go">${IT.go}</button>${pst(IT.gos,['bt','ad'])}`;
+ else if(g==='s'){h=pst(IT.ss,['ss','sm','sd']);pt='br'}
+ else if(g==='a'){h=pst(IT.an,['an','am','ad']);pt='tr'}
+ else{const v=own?+(UA.match(/Version\/(\d+)/)||[])[1]||0:26,cr=/CriOS/.test(UA)&&own,tr=own&&(IPD||cr),[L,K]=tr?[[IT.sht],['itr']]:v>=27?[[IT.menu,IT.shr],['i27','m27']]:v===26?[[IT.dots,IT.shr],['i26','m26']]:[[IT.shb],['i18']];pt=tr?'tr':v>=27?'bl':v===26?'br':'bc';
+  h=(own&&(count()||S.marks.length)?`<div class="card"><p>${IT.mv}</p><button class="big line" data-ins="set">${IT.mvb}</button></div>`:'')+pst([...L,IT.add,cr?IT.okc:IT.ok],[...K,'sheet','add'])+(own?`<p>${IT.end}</p>`:'')}
+ if(!own)pt='';
+ const alt=[['i',IT.toi],['a',IT.toa],['s',IT.tos]].filter(x=>x[0]!==g||INA&&!GV);
+ I.className=pt==='tr'?'up':'';I.innerHTML=`<div class="in"><div class="hd"><img src="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" alt=""><h2 id="ih" tabindex="-1">${IT.h}</h2></div>${h}<button class="link" style="color:var(--mute)" data-ins="x">${inst||GV||!me?IT.x:IT.later}</button>${PS.length?`<div style="border-top:1px solid var(--line);margin-top:1rem;padding-top:.6rem">${alt.map(x=>`<button class="link" data-ins="g${x[0]}">${x[1]}</button>`).join('')}</div>`:''}</div>${pt&&pt!=='tr'?'<div class="fd"></div>':''}${pt?`<div class="pt ${pt}" aria-hidden="true">${IT.here}<i>${pt==='tr'?'↑':'↓'}</i></div>`:''}`;
+ if(PS.length)matchMedia('(prefers-reduced-motion:reduce)').matches?pShow(0):pPlay(0);
  if(I.hidden){I.hidden=false;I.scrollTop=0;document.body.style.overflow='hidden';$('#ih').focus({preventScroll:true})}}
-function xIns(){$('#ins').hidden=true;document.body.style.overflow='';try{localStorage.setItem(IKEY,'1')}catch(e){}}
+function xIns(){clearInterval(pT);pT=0;GV='';$('#ins').hidden=true;document.body.style.overflow='';try{localStorage.setItem(IKEY,'1')}catch(e){}}
 async function ins(a){
- if(a==='x')xIns();else if(a==='fb')vIns(1);else if(a==='show')vIns();
+ if(a==='x')xIns();else if(a==='fb')vIns(1);else if(a==='show'){GV='';vIns()}
+ else if(/^g[ias]$/.test(a)){GV=a[1];vIns();$('#ins').scrollTop=0}
+ else if(/^p\d$/.test(a))pShow(+a[1]);else if(a==='pp')pShow(pn-1);else if(a==='pn')pShow(pn+1);else if(a==='pa')pT?pShow(pn):pPlay(pn===PS.length-1?0:pn);
  else if(a==='set'){xIns();tab='set';draw();scrollTo(0,0)}
  else if(a==='out'){location.href=KKO?'kakaotalk://web/openExternal?url='+encodeURIComponent(HERE):AND?`intent://${location.host+location.pathname}#Intent;scheme=https;package=com.android.chrome;end`:/\bLine\//.test(UA)?HERE+'?openExternalBrowser=1':'x-safari-'+HERE;setTimeout(()=>{if(!document.hidden&&!$('#ins').hidden)vIns(1)},1800)}
  else if(a==='cp'){try{await navigator.clipboard.writeText(HERE);toast(IT.cpd)}catch(e){toast(IT.cpx)}}
@@ -316,7 +363,7 @@ async function act(a){const m=cur$();
  else if(a==='txt'){const t=`오늘 마음에 새긴 구절\n\n${m.t}\n${refTxt(m)} (개역개정)`;if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('글을 복사했습니다')}catch(e){toast('공유하지 못했습니다')}}}}
 document.addEventListener('change',e=>{const k=e.target.dataset.dial;if(!k)return;const t=$('#vt').value;if(k==='k')dial={k:e.target.value,a:1,z:1};else{dial[k]=+e.target.value;if(k==='a')dial.z=dial.a}draw();$('#vt').value=t});
 function vSet(){return`<div class="card"><h2>글자 크기</h2><div class="seg">${[[18,'보통'],[21,'크게'],[24,'아주 크게']].map(([n,t])=>`<button data-fs="${n}" class="${S.fs===n?'sel':''}">${t}</button>`).join('')}</div></div>
-<div class="card"><h2>${IT.h}</h2>${APP?`<div>${IT.is}</div>`:IOS||AND?`<div>${IT.p}</div><button class="big line" data-ins="show">${IT.how}</button>`:`<div>${IT.pc}</div>`}</div>
+<div class="card"><h2>${IT.h}</h2>${APP?`<div>${IT.is}</div>`:IOS||AND?`<div>${IT.p}</div><button class="big line" data-ins="show">${IT.how}</button>`:`<div>${IT.pc}</div><button class="big line" data-ins="gi">${IT.toi}</button><button class="big line" data-ins="ga">${IT.toa}</button>`}</div>
 <div class="card"><h2>기록 옮기기</h2><div>체크한 기록과 마음새김은 이 전화기에만 저장됩니다. 전화기를 바꾸실 때 기록을 복사해 새 전화기의 아래 칸에 붙여 넣으세요.</div><button class="big line" data-act="copy">내 기록 복사</button><textarea id="imp" rows="3" aria-label="복사한 기록" placeholder="복사한 기록을 여기에 붙여 넣으세요"></textarea><button class="big line" data-act="imp">붙여 넣은 기록 합치기</button></div>
 <div class="card"><h2>본문과 음성</h2><div>「새기기」의 음성은 Typecast로 만든 AI 성우 음성입니다(made with Typecast). 만든 음성은 이 전화기에만 저장됩니다.</div><div style="margin-top:.7rem">카드 글씨체 본명조·고운바탕·본고딕은 공개 글씨체입니다(<a href="fonts/OFL.txt">SIL Open Font License</a>).</div><div style="margin-top:.7rem">「읽기·듣기」의 개역개정 본문과 드라마바이블은 공동체성경읽기(PRS, prs.app)에서 제공합니다. 아래쪽 ▶ 버튼을 누르면 드라마바이블로 들을 수 있습니다. 아래쪽 「배속」을 누르면 공동체성경읽기 유튜브 영상으로 1배·1.5배·2배로 듣고, 그날 본문이 끝날 때까지 이어집니다. 인터넷이 필요합니다.</div></div>`}
 function draw(){document.documentElement.style.setProperty('--fs',S.fs+'px');const n=count(),pc=n/TOTAL*100;
