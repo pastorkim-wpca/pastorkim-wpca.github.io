@@ -212,7 +212,7 @@ function card(m,w){const c=document.createElement('canvas'),k=w/1080,x=c.getCont
  let fs=82,L;for(;fs>30;fs-=2){x.font=F(fs);L=wrap(840);if(L.length*fs*1.62<=720&&L.every(l=>x.measureText(l).width<=860))break}
  let lo=300,hi=840;while(hi-lo>8){const mid=(lo+hi)/2;wrap(mid).length<=L.length&&wrap(mid).every(l=>x.measureText(l).width<=860)?hi=mid:lo=mid}L=wrap(hi);
  const lh=fs*1.62,y0=640-(L.length-1)*lh/2+fs*.35;x.fillStyle=fg;L.forEach((l,i)=>x.fillText(l,540,y0+i*lh));
- x.fillStyle=gd;x.font=F(46,'bold');x.fillText(refTxt(m),540,Math.max(y0+(L.length-1)*lh+120,900));
+ x.fillStyle=gd;x.font=F(46,'bold');x.fillText(refTxt(m)+" NKJV",540,Math.max(y0+(L.length-1)*lh+120,900));
  const ch='West Presbyterian Church of America';x.font='30px system-ui,-apple-system,Roboto,sans-serif';const tw=x.measureText(ch).width,sz=46,x0=540-(tw+sz+16)/2;
  if(SYM.complete&&SYM.naturalWidth)x.drawImage(SYM,x0,1218,sz,sz*SYM.naturalHeight/SYM.naturalWidth);x.textAlign='left';x.fillStyle=fg;x.fillText(ch,x0+sz+16,1252);return c}
 const cur$=()=>S.marks.find(m=>m.id===mv);
