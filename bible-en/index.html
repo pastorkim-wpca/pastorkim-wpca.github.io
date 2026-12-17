@@ -229,18 +229,39 @@ function vMark(){const m=cur$();blob=null;
 function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='Listen 10 times'}}
 function phone(m){if(!('speechSynthesis'in window))return toast('Speech is not available on this phone');
  const V=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang)),v=V.find(v=>/premium|enhanced|natural|고품질|향상|프리미엄/i.test(v.name))||V.find(v=>/samantha|ava|allison|google/i.test(v.name))||V[0];
- const Q=[refSay(m)+'.',...Array(10).fill(m.t.replace(/LORD/g,'Lord').replace(/GOD/g,'God')),refSay(m)+'. Amen.'],me=say={};let i=0;speechSynthesis.cancel();
+ const Q=[refSay(m)+'.',...Array(10).fill(spoken(m.t)),refSay(m)+'. Amen.'],me=say={};let i=0;speechSynthesis.cancel();
  const next=()=>{if(say!==me)return;if(i>=Q.length)return hush();const u=new SpeechSynthesisUtterance(Q[i]);u.lang='en-US';if(v)u.voice=v;u.rate=.88;me.u=u;const b=$('#say');if(b)b.textContent=i>=1&&i<=10?`${i} of 10 · Stop`:'Stop';
   u.onend=()=>{i++;setTimeout(next,700)};u.onerror=()=>{if(say===me){hush();toast('Could not play the voice')}};speechSynthesis.speak(u)};next()}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
-const AU={pause(){}};
+
+const spoken=t=>t.replace(/\b(LORD|GOD|JESUS|YAH)\b/g,w=>w[0]+w.slice(1).toLowerCase()),API='https://wpca.org/wp-json/wpca-voice/v1/speak',AU=new Audio(),SR=24000;
+async function part(m,p){const k=`https://voice.local/${m.id}/${p}`;let C=null;try{C=await caches.open('en-voice2027');const h=await C.match(k);if(h)return h.arrayBuffer()}catch(e){}
+ const f=new URLSearchParams({part:p,lang:'en'});if(p==='verse')f.set('text',spoken(m.t));else{f.set('book',nm(m.ab));f.set('c',m.c);f.set('a',m.a);f.set('z',m.z)}
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),35000);let r;try{r=await fetch(API,{method:'POST',body:f,signal:ac.signal})}finally{clearTimeout(t)}
+ if(!r.ok)throw Error(r.status);const b=atob((await r.json()).mp3),u=Uint8Array.from(b,c=>c.charCodeAt(0));
+ if(C)try{await C.put(k,new Response(u,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return u.buffer}
+function wav(L){const n=L.reduce((s,x)=>s+x.length,0),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ let o=44;for(const x of L)for(let i=0;i<x.length;i++,o+=2)v.setInt16(o,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([v],{type:'audio/wav'})}
+const SIL=URL.createObjectURL(wav([new Float32Array(2400)]));
+async function speak(m){const me=say={},lab=t=>{const b=$('#say');if(b&&say===me)b.textContent=t};
+ AU.onended=AU.ontimeupdate=AU.onerror=null;AU.src=SIL;AU.play().catch(()=>{}); 
+ if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+ lab('Preparing the voice · Stop');
+ try{const[o,v]=await Promise.all([part(m,'open'),part(m,'verse')]),c=await part(m,'close');if(say!==me)return;
+  const X=window.OfflineAudioContext||window.webkitOfflineAudioContext,cx=new X(1,1,SR),de=b=>new Promise((y,n)=>{const p=cx.decodeAudioData(b,y,n);if(p&&p.catch)p.catch(n)}),
+  [O,V,Z]=(await Promise.all([o,v,c].map(b=>de(b.slice(0))))).map(b=>b.getChannelData(0)),gap=new Float32Array(SR*.8),L=[O,gap];for(let i=0;i<10;i++)L.push(V,gap);L.push(Z);
+  if(say!==me)return;if(me.url=AU.dataset.u)URL.revokeObjectURL(me.url);const url=AU.dataset.u=URL.createObjectURL(wav(L)),s0=(O.length+gap.length)/SR,st=(V.length+gap.length)/SR;
+  AU.ontimeupdate=()=>{const i=Math.floor((AU.currentTime-s0)/st)+1;lab(AU.currentTime>=s0&&i<=10?`${i} of 10 · Stop`:'Stop')};AU.onended=()=>{if(say===me)hush()};
+  AU.src=url;await AU.play()}
+ catch(e){if(say!==me)return;AU.pause();toast('Using your phone’s voice for now');phone(m)}}
 async function act(a){const m=cur$();
  if(a==='new'){mv='new';tab='mark';draw();scrollTo(0,0)}
  else if(a==='album'){mv='album';draw();scrollTo(0,0)}
  else if(a==='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('Please allow paste. If it does not work, paste into “Type it yourself”')}const o=parse(t);o?keep(o):toast('Tap a verse first, then tap “Copy verse”')}
  else if(a==='write'){const t=$('#vt').value.trim(),o=parse(t);if(o)return keep(o);const[ab,c]=split(dial.k);keep({ab,c,a:dial.a,z:dial.z,t:t.replace(/\s+/g,' ')})}
- else if(a==='say')say?hush():phone(m);
- else if(a==='del'){if(confirm('Delete this verse?')){if(window.caches)caches.open('voice2027').then(C=>['open','verse','close'].forEach(p=>C.delete(`https://voice.local/${m.id}/${p}`))).catch(()=>{});S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
+ else if(a==='say')say?hush():speak(m);
+ else if(a==='del'){if(confirm('Delete this verse?')){if(window.caches)caches.open('en-voice2027').then(C=>['open','verse','close'].forEach(p=>C.delete(`https://voice.local/${m.id}/${p}`))).catch(()=>{});S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
  else if(a==='img'){if(!blob)return toast('One moment, please try again');const f=new File([blob],`HeartVerse_${m.d}.png`,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('Could not share')}}
   else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);toast('Image downloaded')}}
@@ -249,7 +270,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.dial;if(!k)retur
 function vSet(){return`<div class="card"><h2>Text size</h2><div class="seg">${[[18,'Normal'],[21,'Large'],[24,'Largest']].map(([n,t])=>`<button data-fs="${n}" class="${S.fs===n?'sel':''}">${t}</button>`).join('')}</div></div>
 <div class="card"><h2>Add to Home Screen</h2><div>iPhone: tap Share in Safari, then “Add to Home Screen”. Android: tap ⋮ in Chrome, then “Add to Home screen”. On iPhone, add it first and start checking from that icon so your progress stays in one place.</div></div>
 <div class="card"><h2>Move my progress</h2><div>Your progress and verses are saved only on this phone. When you change phones, copy your data here and paste it below on the new phone.</div><button class="big line" data-act="copy">Copy my data</button><textarea id="imp" rows="3" aria-label="Copied data" placeholder="Paste your copied data here"></textarea><button class="big line" data-act="imp">Merge pasted data</button></div>
-<div class="card"><h2>About</h2><div>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</div><div style="margin-top:.7rem">The NKJV text in the reader is provided by Public Reading of Scripture (PRS, prs.app). “Listen” opens the NKJV audio Bible at Bible Gateway in a new window, where you can change the speed and play chapters continuously. Both need an internet connection.</div><div style="margin-top:.7rem">“Listen 10 times” uses your phone’s own voice.</div><div style="margin-top:.7rem">Card fonts: EB Garamond, Lora, Inter (<a href="fonts/OFL.txt">SIL Open Font License</a>).</div></div>`}
+<div class="card"><h2>About</h2><div>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</div><div style="margin-top:.7rem">The NKJV text in the reader is provided by Public Reading of Scripture (PRS, prs.app). “Listen” opens the NKJV audio Bible at Bible Gateway in a new window, where you can change the speed and play chapters continuously. Both need an internet connection.</div><div style="margin-top:.7rem">The voice in “Listen 10 times” is an AI voice made with Typecast. It is saved only on this phone.</div><div style="margin-top:.7rem">Card fonts: EB Garamond, Lora, Inter (<a href="fonts/OFL.txt">SIL Open Font License</a>).</div></div>`}
 function draw(){document.documentElement.style.setProperty('--fs',S.fs+'px');const n=count(),pc=n/TOTAL*100;
  $('#pb').style.width=pc+'%';$('#p1').textContent=`${n.toLocaleString()} / ${TOTAL.toLocaleString()} chapters`;$('#p2').textContent=(n===TOTAL?100:Math.floor(pc*10)/10)+'%';
  $('#app').innerHTML={today:vToday,cal:vCal,books:vBooks,mark:vMark,set:vSet}[tab]();
