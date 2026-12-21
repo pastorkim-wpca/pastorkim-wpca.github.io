@@ -401,6 +401,7 @@ ul.check input:checked + label{background:#f5ece7;}
       <div class="reveal" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn" onclick="go(1)">묵상 시작하기 →</button>
         <a class="btn sermon-link" href="#" target="_blank" rel="noopener">📺 주일설교 영상 보기</a>
+        <a class="btn ghost concert-link" href="https://youtu.be/SCxvwXe9WbM" target="_blank" rel="noopener">🎄 크리스마스 콘서트 영상</a>
         <a class="btn ghost praise-link" href="#" target="_blank" rel="noopener">🎵 찬양하기</a>
       </div>
       <p class="reveal muted" style="font-size:14px;margin-top:22px">마태복음 2:1–12 · 2026.12.20 · 김진주 목사</p>
@@ -579,6 +580,7 @@ ul.check input:checked + label{background:#f5ece7;}
         <button class="btn" id="shareBtn">결단 나누기 / 공유</button>
         <a class="btn ghost sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 다시 보기</a>
         <a class="btn ghost photos-link" href="#" target="_blank" rel="noopener">📸 모임사진보기</a>
+        <a class="btn ghost concert-link" href="https://youtu.be/SCxvwXe9WbM" target="_blank" rel="noopener">🎄 크리스마스 콘서트 영상</a>
         <button class="btn ghost" onclick="go(0)">처음으로</button>
       </div>
       <p class="reveal muted" style="font-size:12px;margin-top:24px">미주서부장로교회 · 예기치 않은 손님 (마 2:1–12) · 2026.12.20 김진주 목사 · 성경: 개역개정</p>
@@ -610,7 +612,7 @@ ul.check input:checked + label{background:#f5ece7;}
   });
 
   /* ── 그 주 모임사진 앨범 (없는 주는 빈 문자열로 두면 버튼이 자동 숨김) ── */
-  var PHOTOS_URL="";
+  var PHOTOS_URL="https://pastorkim-wpca.github.io/gallery/2026-12-20-vkmtr/";
   document.querySelectorAll(".photos-link").forEach(function(a){
     if(PHOTOS_URL){a.href=PHOTOS_URL;} else {a.style.display="none";}
   });
