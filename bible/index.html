@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="2027 성경 1독">
 <meta property="og:description" content="미주서부장로교회 성경읽기">
-<meta property="og:image" content="https://pastorkim-wpca.github.io/icons/wpca-icon-512.png">
+<meta property="og:image" content="https://pastorkim-wpca.github.io/bible/icon-512.png">
 <meta name="theme-color" content="#1f2a48">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="성경 1독">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="https://pastorkim-wpca.github.io/icons/wpca-icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://pastorkim-wpca.github.io/bible/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://pastorkim-wpca.github.io/bible/icon-192.png">
 <style>
 :root{--navy:#1f2a48;--gold:#b8873b;--lgold:#e6c98f;--bg:#fffdf8;--line:#e6e2d9;--ink:#1d2330;--mute:#646b77;
 --new:#8f5f14;--newbg:#f6e8c9;--pas:#7d2c3e;--pasbg:#f4dfe4;--fnd:#1d5f57;--fndbg:#d8ede9;--sun:#9b3326;--sunbg:#f9efe9;--ok:#2f6b4f;--fs:18px}
@@ -61,9 +61,9 @@ h2{font-size:1.2rem;margin:0 0 .5rem}
 nav.tab{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav.tab .in{display:grid;grid-template-columns:repeat(5,1fr)}
 nav.tab button{padding:.95rem 0;font-weight:700;font-size:min(1rem,19px);color:var(--mute)}nav.tab .sel{color:var(--navy);box-shadow:inset 0 .2rem 0 var(--gold)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.seg button{padding:.7rem;border-radius:.6rem;background:#eef1f6;font-weight:700}.seg .sel{background:var(--navy);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.seg button{padding:.7rem .2rem;border-radius:.6rem;background:#eef1f6;font-weight:700}.seg .sel{background:var(--navy);color:#fff}
 .card img.vc{display:block;width:100%;border-radius:.7rem;border:1px solid var(--line)}
-.pal{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0 0}.pal button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid #c5ccd8}.fts{margin-top:.9rem}.fts button{font-weight:700}.pal .sel{outline:3px solid var(--gold);outline-offset:2px}
+.vsx{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.9rem}.pal{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0 0}.pal button{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid #c5ccd8}.fts{margin-top:.9rem}.fts button{font-weight:700}.pal .sel{outline:3px solid var(--gold);outline-offset:2px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.duo .big{margin-top:.6rem;padding:.85rem .3rem;font-size:1rem}
 .alb{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.alb img{display:block;width:100%;border-radius:.6rem;border:1px solid var(--line)}.alb button{padding:0;text-align:center;font-size:.85rem;font-weight:700}
 .steps{margin:.3rem 0 0;padding-left:1.4rem}.steps li{margin:.35rem 0}
@@ -127,7 +127,7 @@ IC.home=SV('<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/
 /* 전화기 그림: 200×400 칸에 그리고, tp()가 누를 자리를 짚는다 */
 const Z=(()=>{const s=IT.s,R=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,T=(x,y,z,t,e='')=>`<text x="${x}" y="${y}" font-size="${z}" ${e}>${t}</text>`,M='text-anchor="middle"',B='font-weight="700"',
  ic=(k,x,y,z,c='#1f2a48')=>`<g style="color:${c}">${IC[k].replace('<svg ',`<svg x="${x}" y="${y}" width="${z}" height="${z}" style="width:${z}px;height:${z}px;margin:0;display:inline" `)}</g>`,
- im=(x,y,z)=>R(x,y,z,z,z*.22,'#fff','stroke="#d8d2c4"')+`<image href="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" x="${x+2}" y="${y+2}" width="${z-4}" height="${z-4}"/>`,
+ im=(x,y,z)=>R(x,y,z,z,z*.22,'#fff','stroke="#d8d2c4"')+`<image href="https://pastorkim-wpca.github.io/bible/icon-192.png" x="${x+2}" y="${y+2}" width="${z-4}" height="${z-4}"/>`,
  tp=(x,y,w,h)=>{const u=y>260,c=x+w/2;return`<rect class="rg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(h/2,13)}" fill="#e2571e22" stroke="#e2571e" stroke-width="3.5"/><text class="hn" style="--d:${u?5:-5}px" x="${Math.min(Math.max(c,26),174)}" y="${u?y-9:y+h+33}" font-size="30" ${M}>${u?'👇':'👆'}</text>`},
  pg=R(6,6,188,338,21,'#fffdf8')+im(20,68,34)+T(62,90,14,s.ttl,B)+R(20,110,160,64,9,'#fff','stroke="#e6dfcf"')+R(30,122,70,8,4,'#1f2a48')+R(30,138,132,6,3,'#d9d4c7')+R(30,151,110,6,3,'#d9d4c7')+R(20,184,160,64,9,'#fff','stroke="#e6dfcf"')+R(30,196,90,8,4,'#1f2a48')+R(30,212,132,6,3,'#d9d4c7')+R(30,225,96,6,3,'#d9d4c7'),
  st=T(26,25,10,'9:41',B)+R(158,17,17,8,2.5,'#1f2a48'),dim=R(6,6,188,338,21,'#0006'),
@@ -170,7 +170,7 @@ function vIns(fb){const I=$('#ins');let h='',pt='';clearInterval(pT);pT=0;PS=[];
   h=(own&&(count()||S.marks.length)?`<div class="card"><p>${IT.mv}</p><button class="big line" data-ins="set">${IT.mvb}</button></div>`:'')+pst([...L,IT.add,cr?IT.okc:IT.ok],[...K,'sheet','add'])+(own?`<p>${IT.end}</p>`:'')}
  if(!own)pt='';
  const alt=[['i',IT.toi],['a',IT.toa],['s',IT.tos]].filter(x=>x[0]!==g||INA&&!GV);
- I.className=pt==='tr'?'up':'';I.innerHTML=`<div class="in"><div class="hd"><img src="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" alt=""><h2 id="ih" tabindex="-1">${IT.h}</h2></div>${h}<button class="link" style="color:var(--mute)" data-ins="x">${inst||GV||!me?IT.x:IT.later}</button>${PS.length?`<div style="border-top:1px solid var(--line);margin-top:1rem;padding-top:.6rem">${alt.map(x=>`<button class="link" data-ins="g${x[0]}">${x[1]}</button>`).join('')}</div>`:''}</div>${pt&&pt!=='tr'?'<div class="fd"></div>':''}${pt?`<div class="pt ${pt}" aria-hidden="true">${IT.here}<i>${pt==='tr'?'↑':'↓'}</i></div>`:''}`;
+ I.className=pt==='tr'?'up':'';I.innerHTML=`<div class="in"><div class="hd"><img src="https://pastorkim-wpca.github.io/bible/icon-192.png" alt=""><h2 id="ih" tabindex="-1">${IT.h}</h2></div>${h}<button class="link" style="color:var(--mute)" data-ins="x">${inst||GV||!me?IT.x:IT.later}</button>${PS.length?`<div style="border-top:1px solid var(--line);margin-top:1rem;padding-top:.6rem">${alt.map(x=>`<button class="link" data-ins="g${x[0]}">${x[1]}</button>`).join('')}</div>`:''}</div>${pt&&pt!=='tr'?'<div class="fd"></div>':''}${pt?`<div class="pt ${pt}" aria-hidden="true">${IT.here}<i>${pt==='tr'?'↑':'↓'}</i></div>`:''}`;
  if(PS.length)matchMedia('(prefers-reduced-motion:reduce)').matches?pShow(0):pPlay(0);
  if(I.hidden){I.hidden=false;I.scrollTop=0;document.body.style.overflow='hidden';$('#ih').focus({preventScroll:true})}}
 function xIns(){clearInterval(pT);pT=0;GV='';$('#ins').hidden=true;document.body.style.overflow='';try{localStorage.setItem(IKEY,'1')}catch(e){}}
@@ -321,19 +321,21 @@ function vMark(){const m=cur$();blob=null;
   return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="색 ${i+1}"></button>`).join('')}</div><div class="seg fts" role="group" aria-label="카드 글씨체">${FT.map(([n,t],i)=>`<button data-ft="${i}" class="${ff(m)===i?'sel':''}" aria-pressed="${ff(m)===i}" style="font-family:wpca-${n},sans-serif">${t}</button>`).join('')}</div>
 <button class="big" id="say" data-act="say">새기기 · 열 번 듣기</button><div class="duo"><button class="big line" data-act="img">사진 저장·공유</button><button class="big line" data-act="txt">글로 공유</button></div><button class="big line" data-act="album">이전 새김 보기</button><button class="link" data-act="del">이 새김 지우기</button></div>`}
  mv='album';fneed(S.marks);return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 「오늘」 화면의 본문 아래에서 「마음새김」을 눌러 시작하세요.</div>'}</div>`}
+const man=()=>S.vg==='m';
+function vseg(){return`<div class="seg vsx" role="group" aria-label="읽어 주는 목소리">${[['f','여자 목소리'],['m','남자 목소리']].map(([k,t])=>`<button data-vg="${k}" class="${man()===(k==='m')?'sel':''}" aria-pressed="${man()===(k==='m')}">${t}</button>`).join('')}</div>`}
 function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='새기기 · 열 번 듣기'}}
 function phone(m){if(!('speechSynthesis'in window))return toast('이 전화기에서는 음성을 쓸 수 없습니다');
- const V=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)),v=V.find(v=>/premium|enhanced|고품질|향상|프리미엄/i.test(v.name))||V.find(v=>/yuna|유나|google/i.test(v.name))||V[0];
+ const V=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)),v=(man()&&V.find(v=>/injoon|minsu|인준|민수|남성/i.test(v.name)))||V.find(v=>/premium|enhanced|고품질|향상|프리미엄/i.test(v.name))||V.find(v=>/yuna|유나|google/i.test(v.name))||V[0];
  const Q=[refSay(m)+' 말씀',...Array(10).fill(m.t),refSay(m)+' 말씀. 아멘.'],me=say={};let i=0;speechSynthesis.cancel();
  const next=()=>{if(say!==me)return;if(i>=Q.length)return hush();const u=new SpeechSynthesisUtterance(Q[i]);u.lang='ko-KR';if(v)u.voice=v;u.rate=.88;me.u=u;const b=$('#say');if(b)b.textContent=i>=1&&i<=10?`${i} / 10번째 · 멈추기`:'멈추기';
   u.onend=()=>{i++;setTimeout(next,700)};u.onerror=()=>{if(say===me){hush();toast('음성을 재생하지 못했습니다')}};speechSynthesis.speak(u)};next()}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
-/* 성우 음성(Typecast 유라): 교회 홈페이지 중계 → 전화기에만 보관 → 한 줄로 이어 재생(화면이 꺼져도 계속) */
+/* 성우 음성(Typecast 여자 유라·남자 성호): 교회 홈페이지 중계 → 전화기에만 보관 → 한 줄로 이어 재생(화면이 꺼져도 계속) */
 const API='https://wpca.org/wp-json/wpca-voice/v1/speak',AU=new Audio(),SR=24000;
-async function part(m,p){const k=`https://voice.local/${m.id}/${p}`;let C=null;try{C=await caches.open('voice2027');const h=await C.match(k);if(h)return h.arrayBuffer()}catch(e){}
- const f=new URLSearchParams({part:p});if(p==='verse')f.set('text',m.t);else{f.set('book',BK[m.ab].name);f.set('c',m.c);f.set('a',m.a);f.set('z',m.z)}
+async function part(m,p){const x=man(),k=`https://voice.local/${m.id}/${p}${x?'-m':''}`;let C=null;try{C=await caches.open('voice2027');const h=await C.match(k);if(h)return h.arrayBuffer()}catch(e){}
+ const f=new URLSearchParams({part:p});if(x)f.set('sex','m');if(p==='verse')f.set('text',m.t);else{f.set('book',BK[m.ab].name);f.set('c',m.c);f.set('a',m.a);f.set('z',m.z)}
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),35000);let r;try{r=await fetch(API,{method:'POST',body:f,signal:ac.signal})}finally{clearTimeout(t)}
- if(!r.ok)throw Error(r.status);const b=atob((await r.json()).mp3),u=Uint8Array.from(b,c=>c.charCodeAt(0));
+ if(!r.ok)throw Error(r.status);const j=await r.json();if(x&&j.sex!=='m')throw Error('sex');const b=atob(j.mp3),u=Uint8Array.from(b,c=>c.charCodeAt(0));
  if(C)try{await C.put(k,new Response(u,{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return u.buffer}
 function wav(L){const n=L.reduce((s,x)=>s+x.length,0),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
@@ -349,14 +351,14 @@ async function speak(m){const me=say={},lab=t=>{const b=$('#say');if(b&&say===me
   if(say!==me)return;if(me.url=AU.dataset.u)URL.revokeObjectURL(me.url);const url=AU.dataset.u=URL.createObjectURL(wav(L)),s0=(O.length+gap.length)/SR,st=(V.length+gap.length)/SR;
   AU.ontimeupdate=()=>{const i=Math.floor((AU.currentTime-s0)/st)+1;lab(AU.currentTime>=s0&&i<=10?`${i} / 10번째 · 멈추기`:'멈추기')};AU.onended=()=>{if(say===me)hush()};
   AU.src=url;await AU.play()}
- catch(e){if(say!==me)return;AU.pause();toast('지금은 전화기 음성으로 읽어 드립니다');phone(m)}}
+ catch(e){if(say!==me)return;AU.pause();toast(man()?'지금은 전화기 음성으로 읽어 드립니다. 남자 목소리가 아닐 수 있습니다':'지금은 전화기 음성으로 읽어 드립니다');phone(m)}}
 async function act(a){const m=cur$();
  if(a==='new'){mv='new';tab='mark';draw();scrollTo(0,0)}
  else if(a==='album'){mv='album';draw();scrollTo(0,0)}
  else if(a==='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(e){return toast('붙여넣기를 허용해 주세요. 안 되면 「직접 써서 새기기」 칸에 붙여 넣으세요')}const o=parse(t);o?keep(o):toast('먼저 절을 누르고, 「구절 복사」를 눌러 주세요')}
  else if(a==='write'){const t=$('#vt').value.trim(),o=parse(t);if(o)return keep(o);const[ab,c]=split(dial.k);keep({ab,c,a:dial.a,z:dial.z,t:t.replace(/\s+/g,' ')})}
  else if(a==='say')say?hush():speak(m);
- else if(a==='del'){if(confirm('이 새김을 지울까요?')){if(window.caches)caches.open('voice2027').then(C=>['open','verse','close'].forEach(p=>C.delete(`https://voice.local/${m.id}/${p}`))).catch(()=>{});S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
+ else if(a==='del'){if(confirm('이 새김을 지울까요?')){if(window.caches)caches.open('voice2027').then(C=>['open','verse','close','open-m','verse-m','close-m'].forEach(p=>C.delete(`https://voice.local/${m.id}/${p}`))).catch(()=>{});S.marks=S.marks.filter(q=>q!==m);save();mv='album';draw()}}
  else if(a==='img'){if(!blob)return toast('잠시 후 다시 눌러 주세요');const f=new File([blob],`마음새김_${m.d}.png`,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('공유하지 못했습니다')}}
   else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);toast('이미지를 내려받았습니다')}}
@@ -384,6 +386,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.fs){S.fs=+d.fs;save();draw()}
  else if(d.mark){mv=+d.mark;draw();scrollTo(0,0)}
  else if(d.pal){cur$().p=+d.pal;save();draw()}
+ else if(d.vg){S.vg=d.vg;save();draw()}
  else if(d.ft){cur$().f=+d.ft;save();draw()}
  else if(d.act==='copy'){const t='WPCA2027:'+Object.keys(S.read).join(',')+(S.marks.length?'|'+encodeURIComponent(JSON.stringify(S.marks)):'');try{await navigator.clipboard.writeText(t);toast('기록을 복사했습니다')}catch(x){$('#imp').value=t;$('#imp').select();toast('아래 칸의 글을 길게 눌러 복사하세요')}}
  else if(d.act==='imp'){const t=$('#imp').value.trim();if(!t.startsWith('WPCA2027:'))return toast('복사한 기록이 아닙니다');
