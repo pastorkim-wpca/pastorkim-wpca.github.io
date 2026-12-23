@@ -426,7 +426,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==seen){if(cur===clamp(seen))cur=clamp(today());seen=today();draw()}});
 SYM.onload=()=>{if(tab==='mark')draw()};draw();
-{let o=null;try{o=localStorage.getItem(IKEY)}catch(e){}if(!APP&&(IOS||AND)&&!o)vIns()}
+{let o=null;try{o=localStorage.getItem(IKEY)}catch(e){}if(!APP&&(IOS||AND)&&!o){vIns();if(KKO)setTimeout(()=>{if(!$('#ins').hidden&&!GV&&!document.hidden)ins('out')},700)}} /* 카톡에서는 저절로 사파리·크롬으로. 안 넘어가면 단추와 안내가 그대로 남는다 */
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script>
 </body></html>
