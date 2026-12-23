@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" sizes="180x180" href="https://pastorkim-wpca.github.io/icons/wpca-icon-180.png">
+<title>WPCA 친교실 화면</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+video,img#p{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
+#p{display:none}
+#idle{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d9c9a3;font:4vw sans-serif}
+#idle img{width:14vw;border-radius:2vw;margin-bottom:3vw}
+</style></head>
+<body>
+<div id="idle"><img src="https://pastorkim-wpca.github.io/icons/wpca-icon-180.png" alt="">미주서부장로교회</div>
+<video id="v" autoplay playsinline style="display:none"></video>
+<img id="p" alt="">
+<script>
+// 로비 가로 화면 재생기. 원본: 화면관리 스킬 scripts/player.html (여기서 직접 고치지 말 것)
+// 영상은 기기에 한 번만 받아 두고(Cache Storage) 반복한다 → 매번 다시 내려받지 않음.
+var v = document.getElementById('v'), p = document.getElementById('p'), idle = document.getElementById('idle');
+var STORE = 'wpca-screen-fellowship', KEY = 'wpca-playlist-fellowship';
+var list = [], idx = 0, ver = null, sound = false, secs = 12, urls = {}, turn = 0, imgTimer = null, busy = false;
+
+function get(cb) {
+  var x = new XMLHttpRequest();
+  x.open('GET', 'playlist.json?t=' + new Date().getTime(), true);
+  x.timeout = 20000;
+  x.onload = function () { if (x.status !== 200) return; var d; try { d = JSON.parse(x.responseText); } catch (e) { return; } cb(d); };
+  x.send();
+}
+function isImg(s) { return /\.(jpe?g|png)$/i.test(s); }
+
+// 저장소에 있으면 그것을, 없으면 받아서 저장한 뒤 돌려준다
+function stored(src) {
+  return caches.open(STORE).then(function (c) {
+    return c.match(src).then(function (r) {
+      if (r) return r;
+      return fetch(src).then(function (n) {
+        if (!n.ok) throw new Error('HTTP ' + n.status);
+        return c.put(src, n).then(function () { return c.match(src); });
+      });
+    });
+  });
+}
+function urlOf(src) {
+  if (urls[src]) return Promise.resolve(urls[src]);
+  if (!window.caches || !window.fetch) return Promise.resolve(src);
+  return stored(src).then(function (r) { return r.blob(); })
+    .then(function (b) { return (urls[src] = URL.createObjectURL(b)); })
+    .catch(function () { return src; });          // 저장이 안 되면 인터넷에서 바로 재생
+}
+function start() {
+  v.muted = !sound; v.volume = 1;
+  var q = v.play();
+  if (q && q.catch) q.catch(function (e) {
+    if (e && e.name === 'AbortError') return;
+    v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function () {});  // 소리가 막히면 화면만이라도
+  });
+}
+function show(i) {
+  if (!list.length) { v.style.display = p.style.display = 'none'; idle.style.display = 'flex'; return; }
+  idx = i % list.length;
+  var src = list[idx], my = ++turn;
+  clearTimeout(imgTimer);
+  busy = true;
+  urlOf(src).then(function (u) {
+    if (my !== turn) return;
+    busy = false; idle.style.display = 'none';
+    if (isImg(src)) {
+      v.pause(); v.style.display = 'none'; p.style.display = 'block'; p.src = u;
+      if (list.length > 1) imgTimer = setTimeout(function () { show(idx + 1); }, secs * 1000);
+    } else {
+      p.style.display = 'none'; v.style.display = 'block';
+      v.loop = (list.length === 1); v.src = u; start();
+    }
+  });
+}
+v.addEventListener('ended', function () { show(idx + 1); });
+v.addEventListener('error', function () { setTimeout(function () { show(idx + 1); }, 5000); });
+
+function apply(d) {
+  ver = d.version; list = d.items || []; sound = !!d.sound; secs = d.seconds || 12;
+  show(0);
+}
+// 새 목록: 새 파일을 모두 받아 놓은 다음 바꾼다(받는 동안 지금 화면 유지)
+var loading = null;
+function check() {
+  get(function (d) {
+    if (d.version === ver || d.version === loading) return;
+    loading = d.version;
+    var items = d.items || [];
+    var ready = (window.caches && window.fetch) ? Promise.all(items.map(stored)) : Promise.resolve();
+    ready.then(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      if (ver !== null) { location.reload(); return; }
+      apply(d); tidy(items);
+    }).catch(function () { loading = null; if (ver === null) apply(d); });
+  });
+}
+function tidy(items) {                              // 이제 안 쓰는 파일은 기기 저장소에서 비움
+  if (!window.caches) return;
+  var keep = items.map(function (s) { return new URL(s, location.href).href; });
+  caches.open(STORE).then(function (c) {
+    return c.keys().then(function (ks) {
+      ks.forEach(function (k) { if (keep.indexOf(k.url) < 0) c.delete(k); });
+    });
+  }).catch(function () {});
+}
+function safeReload() { get(function () { location.reload(); }); }   // 인터넷이 될 때만 새로고침
+
+// 켜지자마자 지난번 목록을 먼저 튼다(인터넷이 늦게 붙어도 화면이 나옴)
+try { var old = JSON.parse(localStorage.getItem(KEY)); if (old && old.version) apply(old); } catch (e) {}
+check();
+setInterval(check, 2 * 60 * 1000);
+setInterval(safeReload, 12 * 3600 * 1000);
+// 멈춤 감시: 30초 멎으면 다시 틀고, 90초 멎으면 새로고침
+var lastT = -1, stuck = 0;
+setInterval(function () {
+  if (ver === null || busy || !list.length || isImg(list[idx])) { stuck = 0; return; }
+  if (v.currentTime !== lastT) { lastT = v.currentTime; stuck = 0; return; }
+  stuck++;
+  if (stuck === 3) show(idx);
+  if (stuck >= 9) { stuck = 0; safeReload(); }
+}, 10 * 1000);
+</script>
+</body></html>
