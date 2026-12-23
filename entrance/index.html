@@ -45,6 +45,18 @@ function check() {
 }
 check();
 setInterval(check, 3 * 60 * 1000);                       // 3분마다 새 영상 확인
-setTimeout(function () { location.reload(); }, 12 * 3600 * 1000); // 12시간마다 새로고침
+// 인터넷이 될 때만 새로고침(끊긴 중에 새로고침하면 오류 화면에 갇힌다)
+function safeReload() { get(function () { location.reload(); }); }
+setInterval(safeReload, 12 * 3600 * 1000);               // 12시간마다 새로고침
+// 멈춤 감시: 10초마다 재생 위치를 보고, 30초 멎으면 다시 틀고 90초 멎으면 새로고침
+var lastT = -1, stuck = 0;
+setInterval(function () {
+  if (!list.length) { check(); return; }
+  var t = v.currentTime;
+  if (t !== lastT) { lastT = t; stuck = 0; return; }
+  stuck++;
+  if (stuck === 3) play(idx);
+  if (stuck >= 9) { stuck = 0; safeReload(); }
+}, 10 * 1000);
 </script>
 </body></html>
