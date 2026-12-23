@@ -1,5 +1,5 @@
 {
- "sound": false,
+ "sound": true,
  "seconds": 12,
  "items": [
   "../media/1570bedd834d9fbf.mp4"
@@ -7,9 +7,9 @@
  "titles": [
   "화면시험"
  ],
- "version": "20261223-111754-224",
+ "version": "20261223-111906-291",
  "prev": {
-  "sound": true,
+  "sound": false,
   "seconds": 12,
   "items": [
    "../media/1570bedd834d9fbf.mp4"
