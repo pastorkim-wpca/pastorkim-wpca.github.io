@@ -26,15 +26,17 @@ body.day{background:#f8f0de}
 #s{position:fixed;inset:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #f{position:relative;aspect-ratio:9/16;width:min(100vw,56.25vh);width:min(100vw,56.25svh)}
 video{width:100%;height:100%;display:block;background:transparent}
-button{position:absolute;left:50%;transform:translateX(-50%);border:0;border-radius:999px;white-space:nowrap;font:600 19px/1 inherit;font-family:inherit;padding:17px 28px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .7s}
+button{position:absolute;left:50%;transform:translateX(-50%);border:0;border-radius:999px;white-space:nowrap;font-family:inherit;font-weight:700;line-height:1.28;padding:17px 28px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .7s}
 button.on{opacity:1;pointer-events:auto}
-#b{bottom:9%;background:rgba(255,226,166,.96);color:#1d2642;box-shadow:0 0 34px rgba(255,205,120,.45)}
+#f{container-type:inline-size}
+@keyframes pu{50%{box-shadow:0 0 60px rgba(255,205,120,.85)}}
+#b{bottom:4.5%;font-size:32px;font-size:8.6cqw;padding:.5em 1.15em;border-radius:1.2em;animation:pu 2.2s ease-in-out infinite;background:rgba(255,226,166,.96);color:#1d2642;box-shadow:0 0 34px rgba(255,205,120,.45)}
 #e{position:absolute;left:0;right:0;bottom:1.6%;display:flex;gap:10px;justify-content:center;opacity:0;pointer-events:none;transition:opacity .7s}#e.on{opacity:1;pointer-events:auto}
-#e button{position:static;transform:none;opacity:1;pointer-events:inherit;font-size:16px;padding:13px 20px}#r{background:#fff8e6;color:#1d2642;box-shadow:inset 0 0 0 1.5px #1d2642}#h{background:#1d2642;color:#fdf4e0}
+#e button{position:static;transform:none;opacity:1;pointer-events:inherit;font-size:18px;font-size:4.7cqw;padding:.75em 1.1em}#r{background:#fff8e6;color:#1d2642;box-shadow:inset 0 0 0 1.5px #1d2642}#h{background:#1d2642;color:#fdf4e0}
 </style></head><body>
 <div id="s"><div id="f">
 <video id="v" src="card.mp4?v=1" poster="poster.jpg" playsinline webkit-playsinline preload="auto" aria-label="성탄 영상 카드 예기치 못한 기쁨"></video>
-<button id="b" class="on" type="button">♪ 눌러서 음악과 함께 보기</button>
+<button id="b" class="on" type="button">♪ 눌러서<br>소리와 함께 보기</button>
 <div id="e"><button id="r" type="button">다시 보기</button><button id="h" type="button">카드 전하기</button></div>
 </div></div>
 <script>
@@ -42,7 +44,7 @@ const v=document.getElementById('v'),b=document.getElementById('b'),r=document.g
 const go=()=>{sound=true;ended=false;v.muted=false;v.volume=1;try{v.currentTime=0}catch(e){}b.classList.remove('on');e.classList.remove('on');v.play().catch(()=>{sound=false;b.classList.add('on')});if(window.gtag)gtag('event','christmas_sound_on')};
 document.getElementById('s').addEventListener('click',()=>{if(!sound||ended)return go();v.paused?v.play():v.pause()});
 v.addEventListener('timeupdate',()=>{document.body.classList.toggle('day',v.currentTime>25.5);if(!sound)b.classList.toggle('on',v.currentTime<44)});
-v.addEventListener('ended',()=>{ended=true;b.classList.remove('on');r.textContent=sound?'다시 보기':'♪ 음악과 다시 보기';e.classList.add('on')});
+v.addEventListener('ended',()=>{ended=true;b.classList.remove('on');r.textContent=sound?'다시 보기':'♪ 소리와 다시 보기';e.classList.add('on')});
 const MSG='기쁜 성탄을 축하드립니다. “왜 하필 지금입니까” 하던 그 밤이 하나님의 은혜의 때였습니다. 주님 주시는 큰 기쁨이 삶에 가득하시기를 기도합니다.\n\n▶ 영상 카드: https://wpca.org/christmas\n\n미주서부장로교회';
 const copy=async()=>{try{await navigator.clipboard.writeText(MSG)}catch(x){const t=document.createElement('textarea');t.value=MSG;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}h.textContent='복사됨 · 붙여넣어 보내세요';setTimeout(()=>h.textContent='카드 전하기',3500)};
 h.addEventListener('click',async ev=>{ev.stopPropagation();if(window.gtag)gtag('event','christmas_share');if(navigator.share){try{await navigator.share({text:MSG})}catch(x){if(x.name!=='AbortError')copy()}}else copy()});
