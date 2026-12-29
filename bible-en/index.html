@@ -363,10 +363,11 @@ function parse(t){ // "Psalms 23:1-2 NKJV\n1 …\n2 …"
  const a=+m[3],z=+(m[4]||m[3]),c=+m[2];let body=' '+m[5].replace(/\s+/g,' ').trim(),pos=0,P=[];
  for(let v=a;v<=z;v++){const q=body.slice(pos).match(new RegExp('(^|\\D)'+v+' '));if(!q){if(v===a)return null;continue}const i=pos+q.index+q[1].length;P.push([v,i,i+String(v).length+1]);pos=i+String(v).length+1}
  return{ab:b.ab,c,a,z,t:P.map(([v,,s],i)=>fixV(b.ab+c+':'+v,body.slice(s,P[i+1]?P[i+1][1]:undefined).trim())).join(' ').replace(/\s+/g,' ').trim()}}
-function keep(m){if(!chs(cur).length)return toast('Heart Verses are for days with a reading in the plan');if(!chs(cur).includes(m.ab+m.c))return toast(`Please choose from this reading: ${label(cur)}`);
+function keep(m){const k=m.ab+m.c,day=!rf&&chs(cur).includes(k)?cur:today(); 
+ if(rk&&k!==rk&&!confirm(`The copied verse is ${refTxt(m)}. Make a card with it?`))return;
  if(m.z-m.a>2)return toast('Up to three verses at a time');if(!m.t)return toast('Please type the verse');
- const old=S.marks.find(q=>q.d===cur&&q.ab===m.ab&&q.c===m.c&&q.a===m.a&&q.z===m.z);if(old){shut();mv=old.id;tab='mark';draw();scrollTo(0,0);return}
- shut();m.id=Date.now();m.d=cur;m.p=S.marks.length?S.marks[0].p:0;m.f=S.marks.length?ff(S.marks[0]):0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
+ const old=S.marks.find(q=>q.d===day&&q.ab===m.ab&&q.c===m.c&&q.a===m.a&&q.z===m.z);if(old){shut();mv=old.id;tab='mark';draw();scrollTo(0,0);return}
+ shut();m.id=Date.now();m.d=day;m.p=S.marks.length?S.marks[0].p:0;m.f=S.marks.length?ff(S.marks[0]):0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
 
 const FT=[['garamond','Classic'],['lora','Warm'],['inter','Modern']],FS={};
 const ff=m=>FT[m.f]?m.f:0;
@@ -395,7 +396,7 @@ function vMark(){const m=cur$();blob=null;
  if(m){fneed([m]);FT.forEach((_,i)=>fload(i));const c=card(m,1080);if(fok(m))c.toBlob(b=>{if(mv===m.id)blob=b},'image/png');
   return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="Color ${i+1}"></button>`).join('')}</div><div class="seg fts" role="group" aria-label="Card font">${FT.map(([n,t],i)=>`<button data-ft="${i}" class="${ff(m)===i?'sel':''}" aria-pressed="${ff(m)===i}" style="font-family:wpca-${n},sans-serif">${t}</button>`).join('')}</div>
 <button class="big" id="say" data-act="say">Listen 10 times</button><div class="duo"><button class="big line" data-act="img">Save or share image</button><button class="big line" data-act="txt">Share as text</button></div><button class="big line" data-act="album">My Heart Verses</button><button class="link" data-act="del">Delete this verse</button></div>`}
- mv='album';fneed(S.marks);return`<div class="card"><h2>My Heart Verses ${S.marks.length?`(${S.marks.length})`:''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>No verses yet. On the Today screen, tap “Choose a Heart Verse” to begin.</div>'}</div>`}
+ mv='album';fneed(S.marks);return`<div class="card"><h2>My Heart Verses ${S.marks.length?`(${S.marks.length})`:''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>No verses yet. While reading, tap a verse, then “Copy verse”, then “Make card”.</div>'}</div>`}
 const man=()=>S.vg==='m';
 function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='Listen 10 times'}}
 function phone(m){if(!('speechSynthesis'in window))return toast('Speech is not available on this phone');
