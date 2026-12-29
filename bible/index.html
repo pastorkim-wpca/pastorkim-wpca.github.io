@@ -369,10 +369,11 @@ function parse(t){ // 공동체성경읽기에서 복사한 글: "마태복음 2
  const a=+m[3],z=+(m[4]||m[3]);let body=m[5].replace(/[*＊]/g,' ').replace(/\s+/g,' ').trim(),pos=0,out='';
  for(let v=a;v<=z;v++){const i=body.indexOf(v+' ',pos);if(i<0){if(v===a)return null;continue}out+=body.slice(pos,i)+' ';pos=i+String(v).length+1}
  return{ab:b.ab,c:+m[2],a,z,t:(out+body.slice(pos)).replace(/\s+/g,' ').trim()}}
-function keep(m){if(!chs(cur).length)return toast('마음새김은 읽기표에 본문이 있는 날에 하실 수 있습니다');if(!chs(cur).includes(m.ab+m.c))return toast(`${nice(cur)} 본문(${label(cur)}) 안에서 골라 주세요`);
+function keep(m){const k=m.ab+m.c,day=!rf&&chs(cur).includes(k)?cur:today(); /* 12/29부터 어느 본문이든 새길 수 있다. 펴 둔 장과 다르면 예전에 복사한 구절일 수 있어 묻는다 */
+ if(rk&&k!==rk&&!confirm(`복사된 구절은 ${refTxt(m)}입니다. 이 구절로 카드를 만들까요?`))return;
  if(m.z-m.a>2)return toast('한 번에 세 절까지 새길 수 있습니다');if(!m.t)return toast('구절을 적어 주세요');
- const old=S.marks.find(q=>q.d===cur&&q.ab===m.ab&&q.c===m.c&&q.a===m.a&&q.z===m.z);if(old){shut();mv=old.id;tab='mark';draw();scrollTo(0,0);return}
- shut();m.id=Date.now();m.d=cur;m.p=S.marks.length?S.marks[0].p:0;m.f=S.marks.length?ff(S.marks[0]):0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
+ const old=S.marks.find(q=>q.d===day&&q.ab===m.ab&&q.c===m.c&&q.a===m.a&&q.z===m.z);if(old){shut();mv=old.id;tab='mark';draw();scrollTo(0,0);return}
+ shut();m.id=Date.now();m.d=day;m.p=S.marks.length?S.marks[0].p:0;m.f=S.marks.length?ff(S.marks[0]):0;S.marks.unshift(m);save();mv=m.id;tab='mark';draw();scrollTo(0,0)}
 /* 카드 글씨체(공개 글씨체, fonts/OFL.txt). 고른 것만 내려받고, 받은 뒤 카드를 다시 그린다. 굵은 파일에는 장절·이름 글자만 있다 */
 const FT=[['serif','본명조'],['gowun','고운바탕'],['sans','본고딕']],FS={};
 const ff=m=>FT[m.f]?m.f:0;
@@ -401,7 +402,7 @@ function vMark(){const m=cur$();blob=null;
  if(m){fneed([m]);FT.forEach((_,i)=>fload(i));const c=card(m,1080);if(fok(m))c.toBlob(b=>{if(mv===m.id)blob=b},'image/png');
   return`<div class="card"><img class="vc" src="${c.toDataURL('image/png')}" alt="${refTxt(m)} ${m.t.replace(/[<>"&]/g,'')}"><div class="pal">${PAL.map((p,i)=>`<button data-pal="${i}" class="${m.p===i?'sel':''}" style="background:${p[0]}" aria-label="색 ${i+1}"></button>`).join('')}</div><div class="seg fts" role="group" aria-label="카드 글씨체">${FT.map(([n,t],i)=>`<button data-ft="${i}" class="${ff(m)===i?'sel':''}" aria-pressed="${ff(m)===i}" style="font-family:wpca-${n},sans-serif">${t}</button>`).join('')}</div>
 ${vseg()}<button class="big" id="say" data-act="say">새기기 · 열 번 듣기</button><div class="duo"><button class="big line" data-act="img">사진 저장·공유</button><button class="big line" data-act="txt">글로 공유</button></div><button class="big line" data-act="album">이전 새김 보기</button><button class="link" data-act="del">이 새김 지우기</button></div>`}
- mv='album';fneed(S.marks);return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 「오늘」 화면의 본문 아래에서 「마음새김」을 눌러 시작하세요.</div>'}</div>`}
+ mv='album';fneed(S.marks);return`<div class="card"><h2>나의 마음새김 ${S.marks.length?S.marks.length+'개':''}</h2>${S.marks.length?`<div class="alb">${S.marks.map(q=>`<button data-mark="${q.id}"><img src="${card(q,360).toDataURL('image/jpeg',.85)}" alt="">${refTxt(q)}</button>`).join('')}</div>`:'<div>아직 새긴 구절이 없습니다. 본문을 읽다가 절을 누르고 「구절 복사」, 「말씀새김」을 차례로 누르세요.</div>'}</div>`}
 const man=()=>S.vg==='m';
 function vseg(){return`<div class="seg vsx" role="group" aria-label="읽어 주는 목소리">${[['f','여자 목소리'],['m','남자 목소리']].map(([k,t])=>`<button data-vg="${k}" class="${man()===(k==='m')?'sel':''}" aria-pressed="${man()===(k==='m')}">${t}</button>`).join('')}</div>`}
 function hush(){if(say){say=null;AU.pause();if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent='새기기 · 열 번 듣기'}}
