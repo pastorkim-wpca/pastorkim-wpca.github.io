@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>섬기라 · 묵상노트 | 미주서부장로교회</title>
+<!-- 홈화면 아이콘 — 스마트폰 "홈 화면에 추가" 시 교회 로고가 뜨게 한다 (2026-08-16 목사님 요청).
+     절대경로라 어느 하위 폴더의 페이지에서도 동일하게 동작한다. apple-mobile-web-app-title 은
+     아이콘 아래 표시되는 이름(긴 <title> 이 잘려 나오는 것을 막는다). -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://pastorkim-wpca.github.io/icons/wpca-icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="https://pastorkim-wpca.github.io/icons/wpca-icon-192.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://pastorkim-wpca.github.io/icons/wpca-icon-32.png" />
+<meta name="apple-mobile-web-app-title" content="묵상노트" />
+<!-- 링크 미리보기(OG) — 결단/묵상 공유 시 카톡·문자에 "미주서부장로교회 묵상노트" 카드가
+     예쁘게 붙게 한다 (2026-09-02 목사님 요청). og:title 은 매주 고정, 그 주 제목·본문은
+     og:description 과 og:image 로 바꾼다. -->
+<meta name="description" content="섬기라 · 마가복음 10:35–45 | 미주서부장로교회 송구영신예배 묵상노트" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="미주서부장로교회" />
+<meta property="og:title" content="미주서부장로교회 묵상노트" />
+<meta property="og:description" content="섬기라 · 마가복음 10:35–45" />
+<meta property="og:url" content="https://pastorkim-wpca.github.io/qt/261231/" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://pastorkim-wpca.github.io/og/qt-261231.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta property="og:image:alt" content="섬기라 · 마가복음 10:35–45 · 미주서부장로교회" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="미주서부장로교회 묵상노트" />
+<meta name="twitter:description" content="섬기라 · 마가복음 10:35–45" />
+<meta name="twitter:image" content="https://pastorkim-wpca.github.io/og/qt-261231.jpg" />
+<!-- Google Analytics 4 — wpca.org 와 같은 속성(G-LPBREQ97CZ). 묵상노트 조회수를 홈페이지와
+     한 화면에서 보기 위해 2026-08-09 추가. 개인 식별정보 미수집, IP 익명화. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LPBREQ97CZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LPBREQ97CZ', {anonymize_ip:true, page_title:'묵상노트 · 섬기라'});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#0066cc;
+    --primary-focus:#0071e3;
+    --primary-on-dark:#2997ff;
+    --ink:#1d1d1f;
+    --ink-muted-80:#333333;
+    --ink-muted-48:#7a7a7a;
+    --hairline:#e0e0e0;
+    --divider-soft:#f0f0f0;
+    --canvas:#ffffff;
+    --parchment:#f5f5f7;
+    --pearl:#fafafc;
+    --tile-1:#272729;
+    --tile-2:#2a2a2c;
+    --tile-3:#252527;
+    --black:#000000;
+    --body-muted:#cccccc;
+    --on-dark:#ffffff;
+
+    --font-display:"SF Pro Display","Inter",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-text:"SF Pro Text","Inter",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+
+    --r-sm:8px; --r-md:11px; --r-lg:18px; --r-pill:9999px;
+    --shadow-product:rgba(0,0,0,0.22) 3px 5px 30px 0;
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-text);
+    background:var(--black);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overscroll-behavior-y:none;
+    font-feature-settings:"ss03" 1;
+  }
+
+  .deck{
+    height:100svh;
+    overflow-y:scroll;
+    scroll-snap-type:y proximity;
+    scroll-behavior:smooth;
+  }
+  /* 입력칸에 커서가 있는 동안에는 스냅을 완전히 끈다(키보드와 충돌 방지) */
+  .deck.nosnap{scroll-snap-type:none;}
+  .deck::-webkit-scrollbar{display:none;}
+  .deck{scrollbar-width:none;}
+
+  section.page{
+    position:relative;
+    min-height:100svh;
+    scroll-snap-align:start;
+    scroll-snap-stop:normal;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    padding:calc(34px + var(--safe-top)) 22px calc(48px + var(--safe-bottom));
+  }
+  .inner{width:100%;max-width:600px;margin:auto;}
+  /* 화면보다 내용이 긴 페이지는 스냅 대상에서 제외 — 끝까지 읽고 입력할 수 있다 */
+  section.page.tall{scroll-snap-align:none;}
+
+  .light{background:var(--canvas);color:var(--ink);}
+  .parchment{background:var(--parchment);color:var(--ink);}
+  .dark{background:var(--tile-1);color:var(--on-dark);}
+  .dark-2{background:var(--tile-2);color:var(--on-dark);}
+  .void{background:var(--black);color:var(--on-dark);}
+
+  .eyebrow{
+    font-family:var(--font-text);
+    font-size:15px;font-weight:600;letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--primary);
+    margin:0 0 14px;
+  }
+  .dark .eyebrow,.dark-2 .eyebrow,.void .eyebrow{color:var(--primary-on-dark);}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(40px,10.5vw,64px);
+    font-weight:600;line-height:1.07;letter-spacing:-.032em;
+    margin:0 0 20px;
+  }
+  h2{
+    font-family:var(--font-display);
+    font-size:clamp(34px,9vw,50px);
+    font-weight:600;line-height:1.1;letter-spacing:-.02em;
+    margin:0 0 18px;
+  }
+  h3{
+    font-family:var(--font-display);
+    font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+    margin:0 0 10px;
+  }
+  p.lead{
+    font-family:var(--font-display);
+    font-size:clamp(23px,6.4vw,32px);font-weight:400;line-height:1.3;letter-spacing:0;
+    margin:0 0 14px;
+  }
+  p{font-size:19px;font-weight:400;line-height:1.56;letter-spacing:-.01em;margin:0 0 16px;}
+  .muted{color:var(--ink-muted-48);}
+  .dark .muted,.dark-2 .muted,.void .muted{color:var(--body-muted);}
+  .accent{color:var(--primary);}
+  .dark .accent,.dark-2 .accent,.void .accent{color:var(--primary-on-dark);}
+  strong{font-weight:600;}
+
+  .verse{
+    border-radius:var(--r-lg);
+    background:var(--pearl);
+    border:1px solid var(--hairline);
+    padding:20px 20px 18px;
+    margin:18px 0;
+  }
+  .dark .verse,.dark-2 .verse,.void .verse{
+    background:rgba(255,255,255,.06);
+    border-color:rgba(255,255,255,.14);
+  }
+  .verse .ref{
+    display:inline-block;
+    font-size:15px;font-weight:600;letter-spacing:.02em;
+    color:var(--primary);
+    margin-bottom:10px;
+  }
+  .dark .verse .ref,.dark-2 .verse .ref,.void .verse .ref{color:var(--primary-on-dark);}
+  .verse .scripture{
+    font-family:var(--font-display);
+    font-size:21px;line-height:1.66;font-weight:400;letter-spacing:-.005em;
+    margin:0;
+    color:var(--ink);
+  }
+  .dark .verse .scripture,.dark-2 .verse .scripture,.void .verse .scripture{color:#f2f2f4;}
+  .verse .scripture .vn{
+    font-size:12px;font-weight:600;color:var(--ink-muted-48);
+    vertical-align:super;margin-right:3px;
+  }
+  .dark .verse .scripture .vn,.void .verse .scripture .vn{color:var(--body-muted);}
+
+  .verse.expandable .scripture{
+    max-height:5.4em;overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);
+            mask-image:linear-gradient(180deg,#000 60%,transparent);
+    transition:max-height .4s ease;
+  }
+  .verse.expandable.open .scripture{
+    max-height:2000px;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .verse .toggle{
+    margin-top:12px;
+    font-size:14px;font-weight:600;color:var(--primary);
+    background:none;border:0;padding:6px 0;cursor:pointer;
+  }
+  .dark .verse .toggle,.void .verse .toggle{color:var(--primary-on-dark);}
+
+  ul.beats{list-style:none;padding:0;margin:18px 0 0;}
+  ul.beats li{
+    position:relative;padding:15px 0 15px 32px;
+    font-size:19px;line-height:1.5;
+    border-top:1px solid var(--divider-soft);
+  }
+  .dark ul.beats li,.dark-2 ul.beats li{border-top-color:rgba(255,255,255,.12);}
+  ul.beats li:first-child{border-top:0;}
+  ul.beats li::before{
+    content:"";position:absolute;left:4px;top:21px;
+    width:8px;height:8px;border-radius:var(--r-pill);background:var(--primary);
+  }
+  .dark ul.beats li::before,.void ul.beats li::before{background:var(--primary-on-dark);}
+
+  .flow{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:22px 0 4px;font-family:var(--font-display);
+  }
+  .flow .node{
+    font-size:16px;font-weight:600;padding:10px 16px;border-radius:var(--r-pill);
+    background:var(--canvas);border:1px solid var(--hairline);color:var(--ink);
+  }
+  .flow .arrow{color:var(--primary);font-weight:700;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--font-text);font-size:19px;font-weight:600;letter-spacing:-.01em;
+    background:var(--primary);color:#fff;border:0;
+    border-radius:var(--r-pill);padding:16px 30px;cursor:pointer;
+    transition:transform .15s ease,background .2s ease;
+    text-decoration:none;min-height:56px;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary);}
+  .dark .btn.ghost,.void .btn.ghost{color:var(--primary-on-dark);border-color:var(--primary-on-dark);}
+  .btn.block{display:flex;width:100%;}
+
+  .scale{display:flex;justify-content:space-between;gap:8px;margin:18px 0 8px;}
+  .scale button{
+    flex:1;aspect-ratio:1;border-radius:var(--r-md);
+    border:1px solid var(--hairline);background:var(--canvas);
+    font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--ink-muted-48);
+    cursor:pointer;transition:transform .12s ease,background .2s,color .2s,border-color .2s;
+  }
+  .scale button:active{transform:scale(.93);}
+  .scale button.sel{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .scale-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted-48);}
+  .dark .scale button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--body-muted);}
+  .dark .scale-legend{color:var(--body-muted);}
+
+  ul.check{list-style:none;padding:0;margin:18px 0 0;}
+  ul.check li{margin:0 0 10px;}
+  ul.check label{
+    display:flex;gap:13px;align-items:flex-start;
+    background:var(--canvas);border:1px solid var(--hairline);
+    border-radius:var(--r-lg);padding:15px 16px;cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  ul.check input{position:absolute;opacity:0;width:0;height:0;}
+  .box{
+    flex:0 0 24px;width:24px;height:24px;border-radius:var(--r-pill);
+    border:2px solid var(--hairline);margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s,border-color .2s;
+  }
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:.2s;}
+  ul.check label .txt{font-size:18px;line-height:1.5;color:var(--ink);}
+  ul.check input:checked + label{border-color:var(--primary);background:#f4f9ff;}
+  ul.check input:checked + label .box{background:var(--primary);border-color:var(--primary);}
+  ul.check input:checked + label .box svg{opacity:1;transform:scale(1);}
+
+  textarea{
+    width:100%;font-family:var(--font-text);font-size:19px;line-height:1.5;color:var(--ink);
+    background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);
+    padding:15px 16px;margin-top:14px;resize:vertical;min-height:104px;
+  }
+  textarea:focus{outline:2px solid var(--primary-focus);border-color:transparent;}
+  .field-label{font-size:16px;font-weight:600;color:var(--ink-muted-80);margin-top:18px;display:block;}
+
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:var(--primary);z-index:50;transition:width .15s ease;
+  }
+  #dots{
+    position:fixed;right:12px;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:11px;z-index:40;
+  }
+  #dots button{
+    width:8px;height:8px;border-radius:var(--r-pill);border:0;padding:0;cursor:pointer;
+    background:rgba(127,127,127,.4);transition:transform .2s,background .2s;
+  }
+  #dots button.active{background:var(--primary);transform:scale(1.5);}
+  @media (max-width:380px){#dots{display:none;}}
+
+  .counter{display:none;}
+
+  #pageind{
+    position:fixed;top:calc(12px + var(--safe-top));right:12px;z-index:46;
+    display:flex;align-items:center;justify-content:center;
+    min-width:34px;height:34px;padding:0 12px;
+    background:rgba(22,22,24,.55);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+            backdrop-filter:saturate(180%) blur(16px);
+    border-radius:var(--r-pill);pointer-events:none;
+  }
+  #navcount{
+    color:#fff;font-family:var(--font-display);font-size:13px;font-weight:600;
+    letter-spacing:.06em;text-align:center;opacity:.95;
+  }
+
+  .hint{
+    position:absolute;left:0;right:0;bottom:calc(30px + var(--safe-bottom));
+    text-align:center;font-size:14px;color:var(--body-muted);
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.7;}50%{transform:translateY(6px);opacity:1;}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .page.in .reveal{opacity:1;transform:none;}
+  .page.in .reveal:nth-child(2){transition-delay:.06s;}
+  .page.in .reveal:nth-child(3){transition-delay:.12s;}
+  .page.in .reveal:nth-child(4){transition-delay:.18s;}
+  .page.in .reveal:nth-child(5){transition-delay:.24s;}
+  .page.in .reveal:nth-child(6){transition-delay:.30s;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  .tag{
+    display:inline-block;font-size:14px;font-weight:600;letter-spacing:.02em;
+    padding:7px 14px;border-radius:var(--r-pill);
+    background:rgba(0,102,204,.1);color:var(--primary);margin-bottom:16px;
+  }
+  .dark .tag,.dark-2 .tag,.void .tag{background:rgba(41,151,255,.16);color:var(--primary-on-dark);}
+
+  .savednote{font-size:13px;color:var(--ink-muted-48);margin-top:10px;min-height:18px;transition:opacity .3s;}
+  .dark-2 .savednote{color:var(--body-muted);}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;font-size:14px;font-weight:600;
+    padding:12px 20px;border-radius:var(--r-pill);opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══ getdesign: claude (2026-08-04 적용) ═══ */
+/* ══ claude — 크림 배경 · 테라코타 · 명조 제목 ══ */
+:root{
+  --primary:#a9583e; --primary-focus:#cc785c; --primary-on-dark:#e0a48c;
+  --ink:#181715; --ink-muted-80:#3a3733; --ink-muted-48:#6b655c;
+  --hairline:#e6dfd8; --divider-soft:#efe9de;
+  --canvas:#faf9f5; --parchment:#f5f0e8; --pearl:#ffffff;
+  --tile-1:#252320; --tile-2:#2b2825; --tile-3:#1f1d1b;
+  --black:#141413; --body-muted:#d4ccc0;
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+  --font-serif:"Nanum Myeongjo",Georgia,"Times New Roman",serif;
+}
+h1,h2{font-family:var(--font-serif);font-weight:400;letter-spacing:-.02em;}
+h1{font-size:clamp(40px,10vw,62px);line-height:1.06;}
+h2{font-size:clamp(33px,8.5vw,48px);line-height:1.12;}
+h3{font-family:var(--font-serif);font-weight:700;}
+p.lead{font-family:var(--font-serif);font-weight:400;}
+.verse{background:var(--parchment);border:0;border-radius:var(--r-lg);}
+.dark .verse,.dark-2 .verse,.void .verse{background:rgba(255,255,255,.07);border:0;}
+.verse .scripture{font-family:var(--font-serif);}
+.btn{border-radius:var(--r-lg);font-weight:500;}
+.eyebrow{letter-spacing:.11em;}
+ul.check input:checked + label{background:#f5ece7;}
+.verse .scripture b{font-weight:700;color:var(--primary);}
+.dark .verse .scripture b,.dark-2 .verse .scripture b,.void .verse .scripture b{color:var(--primary-on-dark);}
+
+
+/* 이야기 상자·묵상 질문 (2026-11-08) */
+.story{background:var(--pearl);border-left:3px solid var(--primary);border-radius:var(--r-md);padding:16px 18px;margin:18px 0;}
+.story p{margin:.4em 0;}
+.story .story-h{font-family:var(--font-serif);font-weight:700;color:var(--primary);font-size:17px;margin-bottom:6px;}
+.dark .story,.dark-2 .story,.void .story{background:rgba(255,255,255,.07);}
+.dark .story .story-h,.dark-2 .story .story-h{color:var(--primary-on-dark);}
+.ask{border-left:3px solid var(--primary);padding:6px 0 6px 16px;margin:18px 0;font-family:var(--font-serif);font-size:20px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots"></nav>
+<div id="pageind"><span id="navcount">01 / 08</span></div>
+<div class="toast" id="toast"></div>
+
+<main class="deck" id="deck">
+  <section class="page void" data-label="표지">
+    <div class="inner">
+      <p class="eyebrow reveal">미주서부장로교회 · 2026년 12월 31일 송구영신예배</p>
+      <h1 class="reveal"><span class="accent">섬기라</span></h1>
+      <p class="lead reveal muted" style="max-width:30ch">짐을 지우시는 말씀이 아니라<br /><b>쉼으로 부르시는 말씀</b></p>
+      <div class="verse reveal" style="margin-top:22px">
+        <span class="ref">마가복음 10:45</span>
+        <p class="scripture">인자가 온 것은 섬김을 받으려 함이 아니라 <b>도리어 섬기려 하고</b> 자기 목숨을 많은 사람의 대속물로 주려 함이니라</p>
+      </div>
+      <div class="reveal" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="go(1)">묵상 시작하기 →</button>
+        <a class="btn sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 보기</a>
+        <a class="btn ghost praise-link" href="#" target="_blank" rel="noopener">🎵 찬양하기</a>
+      </div>
+      <p class="reveal muted" style="font-size:14px;margin-top:22px">마가복음 10:35–45 · 2026.12.31 · 김진주 목사</p>
+    </div>
+    <div class="hint">아래로 넘기세요 ↓</div>
+    <div class="counter">01 / 08</div>
+  </section>
+
+  <section class="page light" data-label="한눈에">
+    <div class="inner">
+      <p class="eyebrow reveal">한 눈에 보기</p>
+      <h2 class="reveal">새해에 주신<br />한 단어</h2>
+      <p class="reveal">새해를 준비하며 말씀을 구하는 가운데 주님이 주신 한 단어, 2027년 우리 교회 표어 <b>「섬기라」</b>입니다. 이 말씀에는 순서가 있습니다.</p>
+      <div class="flow reveal">
+        <span class="node">주님께 가서 쉬고</span><span class="arrow">→</span>
+        <span class="node">주님의 섬김을 받고</span><span class="arrow">→</span>
+        <span class="node">도리어 섬기는 삶</span>
+      </div>
+      <div class="verse reveal expandable">
+        <span class="ref">마가복음 10:35–45</span>
+        <p class="scripture"><span class="vn">35</span>세베대의 아들 야고보와 요한이 주께 나아와 여짜오되 선생님이여 무엇이든지 우리가 구하는 바를 우리에게 하여 주시기를 원하옵나이다 <span class="vn">36</span>이르시되 너희에게 무엇을 하여 주기를 원하느냐 <span class="vn">37</span>여짜오되 주의 영광중에서 우리를 하나는 주의 우편에, 하나는 좌편에 앉게 하여 주옵소서 <span class="vn">38</span>예수께서 이르시되 너희는 너희가 구하는 것을 알지 못하는도다 내가 마시는 잔을 너희가 마실 수 있으며 내가 받는 세례를 너희가 받을 수 있느냐 <span class="vn">39</span>그들이 말하되 할 수 있나이다 예수께서 이르시되 너희는 내가 마시는 잔을 마시며 내가 받는 세례를 받으려니와 <span class="vn">40</span>내 좌우편에 앉는 것은 내가 줄 것이 아니라 누구를 위하여 준비되었든지 그들이 얻을 것이니라 <span class="vn">41</span>열 제자가 듣고 야고보와 요한에 대하여 화를 내거늘 <span class="vn">42</span>예수께서 불러다가 이르시되 이방인의 집권자들이 그들을 임의로 주관하고 그 고관들이 그들에게 권세를 부리는 줄을 너희가 알거니와 <span class="vn">43</span>너희 중에는 그렇지 않을지니 너희 중에 누구든지 크고자 하는 자는 너희를 섬기는 자가 되고 <span class="vn">44</span>너희 중에 누구든지 으뜸이 되고자 하는 자는 모든 사람의 종이 되어야 하리라 <span class="vn">45</span><b>인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라</b></p>
+        <button class="toggle">본문 펼치기 ▾</button>
+      </div>
+      <p class="reveal" style="margin-top:6px"><strong>오늘 말씀의 흐름</strong></p>
+      <ul class="beats reveal">
+        <li>"섬기라"가 <strong class="accent">무겁게 들릴 때</strong> 내 마음을 살핍니다</li>
+        <li>내 말을 멈추고 <strong class="accent">주님의 말씀</strong>을 듣습니다</li>
+        <li>먼저 <strong class="accent">주님의 섬김</strong>을 받습니다</li>
+        <li>받은 은혜로 <strong class="accent">도리어 섬깁니다</strong></li>
+      </ul>
+    </div>
+    <div class="counter">02 / 08</div>
+  </section>
+
+  <section class="page dark" data-label="무겁게 들릴 때">
+    <div class="inner">
+      <span class="tag reveal">말씀 ①</span>
+      <h2 class="reveal">"섬기라"가<br />무겁게 들릴 때</h2>
+      <p class="reveal">오늘 많은 사람이 지쳐 있습니다. 일이 많아서만이 아닙니다. 마음의 압박과 막막한 앞날이 <b>숟가락 들 힘조차</b> 없게 만들기도 합니다. 그래서 세상은 위로의 말을 찾습니다.</p>
+      <p class="reveal">그런 우리에게 주님은 "섬기라" 하십니다. 이 말씀이 먼저 부담으로 다가온다면, 그 마음은 이렇게 말하고 있는지도 모릅니다. <b>"주님, 저에게는 쉬라고 말씀해 주세요."</b></p>
+      <p class="reveal">그런데 주님은 이미 그 말씀을 하셨습니다.</p>
+      <div class="verse reveal">
+        <span class="ref">마태복음 11:28</span>
+        <p class="scripture">수고하고 무거운 짐 진 자들아 <b>다 내게로 오라</b> 내가 너희를 쉬게 하리라</p>
+      </div>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em">"섬기라"가 무거운 것은<br />아직 내 짐을 붙들고 있어서인지도 모릅니다.</p>
+      <h3 class="reveal" style="margin-top:24px">지금 내게 "섬기라"는 말씀은?</h3>
+      <p class="reveal muted" style="font-size:15px">가까운 쪽을 골라 보세요</p>
+      <div class="scale reveal" data-store="hear" role="group" aria-label="지금 내게 "섬기라"는 말씀은?">
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      </div>
+      <div class="scale-legend reveal"><span>무거운 짐</span><span>반가운 초대</span></div>
+      <p class="savednote reveal" id="hear-note"></p>
+    </div>
+    <div class="counter">03 / 08</div>
+  </section>
+
+  <section class="page parchment" data-label="듣지 않는 마음">
+    <div class="inner">
+      <span class="tag reveal">말씀 ②</span>
+      <h2 class="reveal">소원이 이루어졌는데<br />본인만 모릅니다</h2>
+      <div class="story reveal">
+        <p class="story-h">홍길동 우스개 이야기</p>
+        <p>"아버지를 아버지라 부르지 못하고, 형을 형이라 부르지 못하니 이만 떠나겠습니다." 마음이 아픈 아버지가 말합니다. <b>"내가 허락하노라. 이제 아버지라 불러라."</b></p>
+        <p>그런데 길동은 다시 말합니다. "아버지를 아버지라 부르지 못하고…" 평생소원이 이루어졌는데, <b>자기 할 말만 하느라 듣지 못한 것입니다.</b></p>
+      </div>
+      <p class="reveal">예루살렘으로 올라가는 길, 주님은 십자가와 부활을 세 번째로, 가장 자세히 말씀하셨습니다. 바로 그때 야고보와 요한이 나아와 말합니다.</p>
+      <div class="verse reveal">
+        <span class="ref">마가복음 10:35</span>
+        <p class="scripture">세베대의 아들 야고보와 요한이 주께 나아와 여짜오되 선생님이여 <b>무엇이든지 우리가 구하는 바를</b> 우리에게 하여 주시기를 원하옵나이다</p>
+      </div>
+      <p class="reveal">주님 곁에 오래 있어도 듣지 않을 수 있습니다. 화를 낸 다른 제자들도 다르지 않았습니다. 교회 생활 수십 년에 직분을 받았어도, <strong>내가 하고 싶은 말만 하고 있다면</strong> 이미 주신 은혜를 누리지 못합니다.</p>
+      <div class="ask reveal">
+        <p>요즘 내 기도는 <b>내 말</b>로만 채워져 있지 않습니까? 주님이 이미 하신 말씀 가운데 내가 듣지 않고 있는 것은 무엇입니까?</p>
+      </div>
+    </div>
+    <div class="counter">04 / 08</div>
+  </section>
+
+  <section class="page light" data-label="먼저 받으라">
+    <div class="inner">
+      <span class="tag reveal">말씀 ③</span>
+      <h2 class="reveal">먼저,<br />내 섬김을 받으라</h2>
+      <p class="reveal">세상은 높은 사람이 섬김을 받습니다. 주님은 다르게 말씀하십니다. 크고자 하는 자는 섬기는 자<span class="muted">(디아코노스)</span>가 되고, 으뜸이 되고자 하는 자는 <b>모든 사람의 종</b><span class="muted">(둘로스)</span>이 되라 하십니다. 그리고 가장 중요한 말씀을 더하십니다.</p>
+      <div class="verse reveal">
+        <span class="ref">마가복음 10:45</span>
+        <p class="scripture">인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 <b>자기 목숨을 많은 사람의 대속물로</b> 주려 함이니라</p>
+      </div>
+      <p class="reveal">우리는 이 말씀을 "너희도 섬기라"는 명령으로만 듣곤 합니다. 그러나 먼저는 <strong>"내가 너희를 섬기러 왔다"</strong>는 말씀입니다. 온 세상의 경배를 받으실 분이 도리어 우리를 섬기려 십자가로 가셨습니다.</p>
+      <div class="verse reveal">
+        <span class="ref">요한복음 13:8</span>
+        <p class="scripture">베드로가 이르되 내 발을 절대로 씻지 못하시리이다 예수께서 대답하시되 <b>내가 너를 씻어 주지 아니하면 네가 나와 상관이 없느니라</b></p>
+      </div>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.01em">주님의 섬김을 받아야<br />섬길 수 있습니다.</p>
+    </div>
+    <div class="counter">05 / 08</div>
+  </section>
+
+  <section class="page dark" data-label="받은 것으로">
+    <div class="inner">
+      <span class="tag reveal">말씀 ④</span>
+      <h2 class="reveal">갖지 않은 것을<br />주려 할 때</h2>
+      <div class="story reveal">
+        <p class="story-h">파커 파머, 『삶이 내게 말을 걸어올 때』</p>
+        <p>우리는 너무 많이 주어서 탈진한다고 생각합니다. 교육자이며 기독교 작가인 파커 파머는 자신의 탈진을 돌아보며 다르게 말합니다. <b>탈진은 내가 갖지 않은 것을 주려다 생기는 결과</b>라고 합니다.</p>
+      </div>
+      <p class="reveal"><b>주님의 섬김을 받는 것, 그것이 예배입니다.</b> 예배와 기도 없이 섬길 수 없고, 섬김 없는 예배 생활도 온전할 수 없습니다. 주님의 섬김을 받는 것과 내가 섬기는 자가 되는 것은 따로따로가 아닙니다.</p>
+      <p class="reveal">그래서 "섬기라"는 짐을 더하시는 말씀이 아니라, <strong>참된 쉼으로 부르시고 삶의 목적을 이루게 하시는 말씀</strong>입니다. 내 손에 아무것도 없는 것 같은 날에도, 내 안에 있는 은혜와 사랑으로 섬길 수 있습니다.</p>
+      <h3 class="reveal" style="margin-top:24px">요즘 나의 섬김은 어디에서 나옵니까?</h3>
+      <p class="reveal muted" style="font-size:15px">가까운 쪽을 골라 보세요</p>
+      <div class="scale reveal" data-store="source" role="group" aria-label="요즘 나의 섬김은 어디에서 나옵니까?">
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+      </div>
+      <div class="scale-legend reveal"><span>내 힘과 의무감</span><span>받은 은혜</span></div>
+      <p class="savednote reveal" id="source-note"></p>
+      <div class="reveal" style="margin-top:18px">
+        <a class="btn ghost" style="color:#e0a48c;border-color:#e0a48c" href="https://youtu.be/E2p4EweIjOA" target="_blank" rel="noopener">✍️ 표어 「섬기라」 글씨의 뜻 (1분)</a>
+      </div>
+    </div>
+    <div class="counter">06 / 08</div>
+  </section>
+
+  <section class="page light" data-label="삶으로">
+    <div class="inner">
+      <p class="eyebrow reveal">새해 첫 주 · 삶으로</p>
+      <h2 class="reveal">받고,<br />섬기고</h2>
+      <div class="ask reveal">
+        <p>주님께서 나를 섬겨 주신 일을 떠올려 봅니다. 그 은혜를 누구에게 흘려보낼 수 있을까요?</p>
+      </div>
+      <p class="reveal muted" style="font-size:15px">체크한 내용은 이 기기에 저장됩니다. 한 주 동안 다시 열어 보세요.</p>
+      <ul class="check reveal" id="checklist">
+        <li><input type="checkbox" id="c1" /><label for="c1"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">하루 한 번 마태복음 11:28을 <b>소리 내어 읽고</b>, 지금 붙들고 있는 짐 하나를 주님께 말씀드리기</span></label></li>
+        <li><input type="checkbox" id="c2" /><label for="c2"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">기도를 시작할 때 <b>1분 동안 내 말을 멈추고</b>, 오늘 읽은 말씀을 먼저 듣기</span></label></li>
+        <li><input type="checkbox" id="c3" /><label for="c3"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">마가복음 10:45를 적어 두고 <b>"나를 섬기러 오신 주님"</b>께 감사하기</span></label></li>
+        <li><input type="checkbox" id="c4" /><label for="c4"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">가정이나 교회, 일터에서 <b>한 사람</b>을 정해, 알리지 않고 작은 섬김 하나 하기</span></label></li>
+        <li><input type="checkbox" id="c5" /><label for="c5"><span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8.5l4 4 8-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">신년특별새벽기도회(1/4–9)에 함께하며 <b>새해의 첫 시간을 예배로</b> 드리기</span></label></li>
+      </ul>
+      <label class="field-label reveal" for="reflect">묵상 — 지난 한 해, 주님은 나를 어떻게 섬겨 주셨나요?</label>
+      <textarea id="reflect" class="reveal" data-store="reflect" placeholder="여기에 적어 보세요…"></textarea>
+      <p class="savednote reveal" id="reflect-note"></p>
+    </div>
+    <div class="counter">07 / 08</div>
+  </section>
+
+  <section class="page void" data-label="결단">
+    <div class="inner">
+      <p class="eyebrow reveal">나의 결단</p>
+      <h2 class="reveal">지친 삶이 아니라<br />살아 있는 삶으로</h2>
+      <p class="reveal">주님의 초대에 아멘으로 응하고 주님의 사랑을 듬뿍 받을 때, 탈진하는 인생이 아니라 <b>살아 있는 진정한 나의 삶</b>을 살아가게 됩니다. 주님 곁에 가는 날까지, 섬기는 자로 살아가기를 소망합니다.</p>
+      <ul class="beats reveal">
+        <li>내 짐을 내려놓고 <strong>주님께 나아가</strong></li>
+        <li>나를 위한 <strong class="accent">십자가의 섬김</strong>을 받으며</li>
+        <li>받은 은혜로 <strong>도리어 섬기겠습니다</strong></li>
+      </ul>
+      <p class="reveal accent" style="font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.01em;margin-top:22px">“섬김을 받으려 함이 아니라<br />도리어 섬기려 하고…”</p>
+      <label class="field-label reveal" for="prayer" style="color:var(--body-muted)">한 줄 기도 / 결단</label>
+      <textarea id="prayer" class="reveal" data-store="prayer" placeholder="주님, 2027년에 저는…"></textarea>
+      <div class="reveal" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" id="shareBtn">결단 나누기 / 공유</button>
+        <a class="btn ghost sermon-link" href="#" target="_blank" rel="noopener">📺 설교 영상 다시 보기</a>
+        <a class="btn ghost photos-link" href="#" target="_blank" rel="noopener">📸 모임사진보기</a>
+        <button class="btn ghost" onclick="go(0)">처음으로</button>
+      </div>
+      <p class="reveal muted" style="font-size:12px;margin-top:24px">미주서부장로교회 · 섬기라 (막 10:35–45) · 2026.12.31 김진주 목사 · 성경: 개역개정</p>
+    </div>
+    <div class="counter">08 / 08</div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var deck=document.getElementById("deck");
+  var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var dotsWrap=document.getElementById("dots");
+  var bar=document.getElementById("progress");
+  var KEY="sermon_261231_v1";
+
+  /* ── 설교 영상 링크 (URL 한 곳만 채우면 됩니다. 빈 값이면 버튼 자동 숨김) ── */
+  var SERMON_URL="https://youtu.be/ZknKJH35Pb8";
+  document.querySelectorAll(".sermon-link").forEach(function(a){
+    if(SERMON_URL){a.href=SERMON_URL;} else {a.style.display="none";}
+  });
+
+  /* ── 소그룹 함께 찬양 반주 링크 (빈 값이면 버튼 자동 숨김) ── */
+  var PRAISE_URL="";
+  document.querySelectorAll(".praise-link").forEach(function(a){
+    if(PRAISE_URL){a.href=PRAISE_URL;} else {a.style.display="none";}
+  });
+
+  /* ── 그 주 모임사진 앨범 (없는 주는 빈 문자열로 두면 버튼이 자동 숨김) ── */
+  var PHOTOS_URL="";
+  document.querySelectorAll(".photos-link").forEach(function(a){
+    if(PHOTOS_URL){a.href=PHOTOS_URL;} else {a.style.display="none";}
+  });
+
+  var navcount=document.getElementById("navcount");
+  function curIdx(){
+    var st=deck.scrollTop+8, best=0;
+    for(var i=0;i<pages.length;i++){
+      if((pages[i].offsetTop-deck.offsetTop)<=st) best=i;
+    }
+    return best;
+  }
+  function pad(n){return (n<10?"0":"")+n;}
+
+  pages.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.setAttribute("aria-label",(p.dataset.label||("페이지 "+(i+1))));
+    b.addEventListener("click",function(){go(i);});
+    dotsWrap.appendChild(b);
+  });
+  var dots=Array.prototype.slice.call(dotsWrap.children);
+
+  window.go=function(i){
+    if(pages[i]) pages[i].scrollIntoView({behavior:"smooth"});
+  };
+
+  function onScroll(){
+    var st=deck.scrollTop, h=deck.clientHeight;
+    var max=deck.scrollHeight-h;
+    bar.style.width=(max>0?(st/max*100):0)+"%";
+    var idx=curIdx();
+    dots.forEach(function(d,i){d.classList.toggle("active",i===idx);});
+    navcount.textContent=pad(idx+1)+" / "+pad(pages.length);
+  }
+  deck.addEventListener("scroll",onScroll,{passive:true});
+
+  /* ── 화면보다 내용이 긴 페이지는 스냅을 풀어, 아래까지 읽고 답을 적을 수 있게 한다 ── */
+  function markTallPages(){
+    var vh=deck.clientHeight;
+    pages.forEach(function(pg){ pg.classList.toggle("tall", pg.scrollHeight > vh+4); });
+  }
+  markTallPages();
+  window.addEventListener("resize",markTallPages);
+  window.addEventListener("orientationchange",markTallPages);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(markTallPages);
+  document.addEventListener("change",markTallPages);
+  document.querySelectorAll(".verse .toggle").forEach(function(b){
+    b.addEventListener("click",function(){setTimeout(markTallPages,260);});
+  });
+
+  /* ── 입력 중에는 스냅을 완전히 끈다 ── */
+  document.addEventListener("focusin",function(e){
+    if(e.target.closest("textarea,input,.scale")) deck.classList.add("nosnap");
+  });
+  document.addEventListener("focusout",function(){
+    setTimeout(function(){
+      if(!document.querySelector("textarea:focus,input:focus")) deck.classList.remove("nosnap");
+    },150);
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add("in");
+    });
+  },{root:deck,threshold:.35});
+  pages.forEach(function(p){io.observe(p);});
+  pages[0].classList.add("in");
+  onScroll();
+
+  /* ★ 항상 표지(1페이지)부터 열리게 한다 — 페이지 넘김이 #deck 스크롤 컨테이너 안에서
+     일어나므로, 브라우저가 지난 방문 위치를 되살려 중간 페이지가 먼저 보이는 일을 막는다.
+     사용자가 먼저 손대면 되돌리지 않는다. */
+  if("scrollRestoration" in history){ try{ history.scrollRestoration="manual"; }catch(e){} }
+  var userMoved=false;
+  ["touchstart","wheel","keydown","pointerdown"].forEach(function(ev){
+    window.addEventListener(ev,function(){userMoved=true;},{passive:true,once:true});
+  });
+  function toTop(){ if(userMoved) return; deck.scrollTop=0; onScroll(); }
+  toTop();
+  window.addEventListener("load",function(){ toTop(); setTimeout(toTop,60); setTimeout(toTop,300); });
+  window.addEventListener("pageshow",function(e){ if(e.persisted) toTop(); });
+
+  document.querySelectorAll(".verse .toggle").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".verse");
+      var open=card.classList.toggle("open");
+      btn.textContent=open?"본문 접기 ▴":"본문 펼치기 ▾";
+    });
+  });
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  var state=load();
+
+  var toast=document.getElementById("toast"),tt;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add("show");
+    clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show");},1600);
+  }
+
+  document.querySelectorAll(".scale").forEach(function(sc){
+    var key=sc.dataset.store;
+    var note=document.getElementById(key+"-note");
+    var LABELS={
+      hear:{1:"솔직한 답 고맙습니다. 많이 지치셨군요. 오늘은 섬길 일을 찾기 전에, 마태복음 11:28 한 절만 천천히 읽어 보세요.",2:"아직 무겁게 들리시는군요. 지금 붙들고 있는 짐 하나를 주님께 말씀드려 보세요.",3:"부담과 기쁨이 함께 있으시네요. 먼저 나를 섬기신 주님을 떠올려 보세요.",4:"초대로 들리기 시작하셨군요. 그 마음으로 작은 섬김 하나를 해 보세요.",5:"주님의 쉼을 누리고 계시는군요. 그 기쁨이 곁에 있는 분에게도 흘러가기를 축복합니다."},
+      source:{1:"솔직한 답 고맙습니다. 애쓰느라 힘드셨지요. 잠시 멈추어, 주님의 섬김을 먼저 받으세요.",2:"마음이 메말라 있을 수 있습니다. 이번 주 예배에서 먼저 받는 시간을 가져 보세요.",3:"두 가지가 섞여 있으시네요. 섬기기 전에 짧게라도 기도로 시작해 보세요.",4:"은혜가 섬김으로 이어지고 있군요. 그 샘이 마르지 않도록 말씀과 기도를 이어 가세요.",5:"받은 은혜가 흘러가고 있군요. 주님이 그 섬김을 기쁘게 받으십니다."}
+    };
+    var labels=LABELS[key]||{};
+    function paint(v){
+      sc.querySelectorAll("button").forEach(function(b){b.classList.toggle("sel",b.dataset.v===String(v));});
+      if(note) note.textContent=v?labels[v]:"";
+    }
+    if(state[key]) paint(state[key]);
+    sc.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        state[key]=b.dataset.v;save(state);paint(b.dataset.v);
+      });
+    });
+  });
+
+  document.querySelectorAll("#checklist input").forEach(function(box){
+    if(state["chk_"+box.id]) box.checked=true;
+    box.addEventListener("change",function(){
+      state["chk_"+box.id]=box.checked;save(state);
+      if(box.checked) showToast("저장됐어요 ✓");
+    });
+  });
+
+  document.querySelectorAll("textarea[data-store]").forEach(function(ta){
+    var key=ta.dataset.store;
+    var note=document.getElementById(key+"-note");
+    if(state[key]) ta.value=state[key];
+    var t;
+    ta.addEventListener("input",function(){
+      state[key]=ta.value;
+      clearTimeout(t);
+      t=setTimeout(function(){save(state);if(note){note.textContent="저장됨 · "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});note.style.opacity=1;}},500);
+    });
+  });
+
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var prayer=(state.prayer||"").trim();
+    var SHARE_TITLE="섬기라";
+    /* 링크는 ASCII 별칭(wpca.org/qt)을 쓴다 — 한글 주소는 카톡에서 링크로 안 잡히는 경우가 있다.
+       도착지는 wpca.org/묵상노트 와 동일. */
+    var SHARE_LINK="https://pastorkim-wpca.github.io/qt/261231/";
+    var text=SHARE_TITLE+" (막 10:35–45)\n\n"
+      +"\"인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고…\" (막 10:45)\n\n"
+      +(prayer?("나의 결단: "+prayer+"\n\n"):"")
+      +"나를 섬기신 주님의 은혜를 먼저 받고, 그 은혜로 도리어 섬기겠습니다.\n\n"
+      +"📖 미주서부장로교회 묵상노트";
+    /* 메시지 끝에 라벨 한 줄을 두고, 링크는 url 로 함께 보낸다 — 카톡·문자에서 그 아래
+       "미주서부장로교회 묵상노트" 미리보기 카드로 예쁘게 붙는다(위 OG 태그). */
+    if(navigator.share){
+      navigator.share({title:"미주서부장로교회 묵상노트",text:text,url:SHARE_LINK}).catch(function(){});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(text+"\n"+SHARE_LINK).then(function(){showToast("복사됐어요. 붙여넣어 나누세요 ✓");});
+    }else{
+      showToast("길게 눌러 복사해 주세요");
+    }
+  });
+
+  document.addEventListener("keydown",function(e){
+    var idx=curIdx();
+    if(e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault();go(Math.min(idx+1,pages.length-1));}
+    if(e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();go(Math.max(idx-1,0));}
+  });
+})();
+</script>
+</body>
+</html>
